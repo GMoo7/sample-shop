@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop</title>
+  <meta name="description" content="Browse all products. Filter by category, price, brand, colour and rating.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/shop.css">
+  <script src="js/boot.js" data-page="shop"></script>
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+    <!--
+      SHOP PAGE (product list)
+      One page for: all products, a category (?category=), a search (?q=), a brand (?brand=)
+      and the special lists (?filter=new | sale | bestsellers | featured).
+      js/pages/shop.js fills in every box below. The wording is at the top of that file.
+    -->
+    <div class="container shop">
+      <!-- breadcrumbs, title, short text, number of products -->
+      <div id="shop-head"></div>
+
+      <div class="sidebar-layout shop-layout">
+        <!-- filters (on phones they move into a slide-in panel) -->
+        <aside class="sidebar-layout__aside shop-side" id="shop-side" aria-label="Filters" data-i18n-attr="aria-label"></aside>
+
+        <div class="sidebar-layout__main" id="shop-top">
+          <div id="shop-toolbar"></div>     <!-- filter button, sort, per page, grid / list -->
+          <div id="shop-chips"></div>       <!-- the filters in use, each with a remove button -->
+          <div id="shop-results" class="shop-results" tabindex="-1"></div>
+          <div id="shop-pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- shown under an empty result: a row of bestsellers -->
+    <section class="section section--tint" id="shop-more" hidden></section>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

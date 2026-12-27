@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About us</title>
+  <meta name="description" content="Who we are, how we choose what we sell and the people behind the shop.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="about"></script>
+</head>
+<!--
+  ABOUT PAGE
+  Change the wording below freely: it is ordinary text.
+  - <span data-fill="storeName"> ... </span> is replaced by your shop name from
+    config/store.config.js. Other names you can use the same way: email, phone,
+    address, hours, foundedYear, freeThreshold, returnDays.
+  - The numbers, the team, the makers and the customer quotes are filled in by
+    js/pages/about.js from your products and from data/content.js.
+  - In the timeline, data-year="0" shows the year you were founded
+    (store.foundedYear in the config), data-year="2" two years later, and so on.
+-->
+<body data-page="about">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container" data-breadcrumbs></div>
+
+    <!-- Story -->
+    <section class="hero" aria-labelledby="about-title">
+      <div class="container">
+        <div class="hero__content">
+          <span class="eyebrow">Our story</span>
+          <h1 id="about-title">Furniture and homeware made to be used every day</h1>
+          <p class="lead"><span data-fill="storeName">Our shop</span> began in <span data-fill="foundedYear">our first year</span> with one small showroom and a simple idea: sell fewer things, choose them carefully and stand behind every one.</p>
+          <p>We work directly with small workshops and potteries, so we know who made each piece and what it is made from. Solid wood where it matters, natural fabrics you can wash, glazes that survive the dishwasher. Nothing here is designed to be replaced next year.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="shop.html">Browse the collection</a>
+            <a class="btn btn--outline btn--lg" href="stores.html">Visit a showroom</a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <img data-art="about" alt="A calm room with a sofa, a lamp and a shelf" width="1200" height="600">
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbers (filled in by js/pages/about.js) -->
+    <section class="section section--tint" aria-label="The shop in numbers">
+      <div class="container">
+        <div class="stat-band" data-stats></div>
+      </div>
+    </section>
+
+    <!-- What we care about -->
+    <section class="section" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">What we care about</span>
+            <h2 class="section__title" id="values-title">Six promises we keep</h2>
+          </div>
+        </div>
+        <div class="grid grid--3">
+          <div class="feature" data-icon="award">
+            <h3>Made to last</h3>
+            <p>We test every new design in our own workshop before it goes on sale. If a joint works loose or a cover bobbles, it does not make the cut.</p>
+          </div>
+          <div class="feature" data-icon="leaf">
+            <h3>Honest materials</h3>
+            <p>Each product page says exactly what a piece is made from. Solid oak is called solid oak, and veneer is called veneer.</p>
+          </div>
+          <div class="feature" data-icon="users">
+            <h3>Makers we know by name</h3>
+            <p>We visit every workshop we buy from at least once a year, and we pay a fair price so they can keep doing careful work.</p>
+          </div>
+          <div class="feature" data-icon="tag">
+            <h3>Fair prices all year</h3>
+            <p>No inflated "was" prices and no pressure. When something is in the sale, it is because we are making room for something new.</p>
+          </div>
+          <div class="feature" data-icon="refresh">
+            <h3>Repair before replace</h3>
+            <p>Covers come off, table tops can be re-oiled and we keep spare parts. Our <a href="care-guide.html">care guide</a> shows how to look after each material.</p>
+          </div>
+          <div class="feature" data-icon="headset">
+            <h3>Real people to talk to</h3>
+            <p>Questions are answered by our own small team, not a script. If something goes wrong with an order, we put it right.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we got here -->
+    <section class="section section--tint" aria-labelledby="history-title">
+      <div class="container">
+        <div class="split split--top">
+          <div class="prose">
+            <h2 id="history-title">From one showroom to your front door</h2>
+            <p>Our founder spent ten years designing furniture for other companies and kept seeing the same thing: good designs made cheaper every season until they stopped being good. <span data-fill="storeName">Our shop</span> was her answer to that.</p>
+            <p>The first collection was twelve pieces, shown in a rented shopfront with a borrowed van parked outside. Customers told their friends, the friends asked whether we delivered, and the online shop followed.</p>
+            <p>We are still a small company. That is on purpose. It means the person who answers your email can walk over to the workshop and ask the person who made your table.</p>
+          </div>
+          <ol class="timeline" aria-label="Our history, year by year">
+            <li class="timeline__item is-done">
+              <span class="timeline__meta" data-year="0"></span>
+              <span class="timeline__title">The first showroom opens</span>
+              <span class="timeline__text">Twelve pieces of furniture, one room and a hand-painted sign.</span>
+            </li>
+            <li class="timeline__item is-done">
+              <span class="timeline__meta" data-year="1"></span>
+              <span class="timeline__title">Our own workshop</span>
+              <span class="timeline__text">We start making tables, benches and shelves ourselves, and repairing them too.</span>
+            </li>
+            <li class="timeline__item is-done">
+              <span class="timeline__meta" data-year="3"></span>
+              <span class="timeline__title">The online shop</span>
+              <span class="timeline__text">Delivery to your door, with the same two-person team that carries furniture in our showrooms.</span>
+            </li>
+            <li class="timeline__item is-done">
+              <span class="timeline__meta" data-year="5"></span>
+              <span class="timeline__title">Homeware joins the range</span>
+              <span class="timeline__text">Stoneware, linen, lighting and candles from small makers we already knew and trusted.</span>
+            </li>
+            <li class="timeline__item is-current">
+              <span class="timeline__meta">Today</span>
+              <span class="timeline__title">Still small, still careful</span>
+              <span class="timeline__text">More showrooms and more makers, with the founder still signing off every new piece.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- The team (from data/content.js) -->
+    <section class="section" aria-labelledby="team-title" data-team-section>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">The team</span>
+            <h2 class="section__title" id="team-title">The people behind the shop</h2>
+            <p class="section__text">A handful of people who care a lot about chairs. These are the ones you are most likely to meet or hear from.</p>
+          </div>
+        </div>
+        <div class="grid grid--3" data-team></div>
+      </div>
+    </section>
+
+    <!-- Makers / brands (from your products) -->
+    <section class="section section--tint" aria-labelledby="makers-title" data-makers-section>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Our makers</span>
+            <h2 class="section__title" id="makers-title">The workshops we work with</h2>
+            <p class="section__text">Every product names its maker. Choose one to see everything they make for us.</p>
+          </div>
+          <a class="link" href="brands.html">All brands</a>
+        </div>
+        <ul class="brand-strip" data-makers></ul>
+      </div>
+    </section>
+
+    <!-- Customer quotes (from data/content.js) -->
+    <section class="section" aria-labelledby="quotes-title" data-quotes-section>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">In their words</span>
+            <h2 class="section__title" id="quotes-title">What customers tell us</h2>
+          </div>
+        </div>
+        <div data-quotes></div>
+      </div>
+    </section>
+
+    <!-- Closing invitation -->
+    <section class="section">
+      <div class="container">
+        <div class="banner banner--accent">
+          <div>
+            <h2>Come and sit on things</h2>
+            <p>The best way to choose a sofa is to spend ten minutes on it. Our showrooms are open <span data-fill="hours">most days</span>, and there is always coffee.</p>
+          </div>
+          <div class="cluster">
+            <a class="btn btn--secondary" href="stores.html">Find a showroom</a>
+            <a class="btn btn--outline" href="contact.html">Ask us a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

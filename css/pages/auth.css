@@ -1,0 +1,261 @@
+/* ==========================================================================
+   SIGN-IN PAGES  -  layout shared by login.html, register.html and
+   forgot-password.html: one centred box with the form and, on wide screens,
+   a side panel with a picture and the reasons to have an account.
+   Colours and sizes come from css/tokens.css. Safe to change: spacing, widths.
+   ========================================================================== */
+
+/* The centred box */
+.auth__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 30rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-md);
+}
+
+/* Form column */
+.auth__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-inline-size: 0;
+  padding: var(--s-5);
+}
+
+.auth__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.auth__title {
+  font-size: var(--fs-2xl);
+}
+
+.auth__lead {
+  color: var(--c-ink-2);
+}
+
+/* "Remember me" on one side, "Forgot password?" on the other */
+.auth__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--fs-sm);
+}
+
+.auth__row .checkbox {
+  font-size: var(--fs-sm);
+}
+
+/* Label row with a small link at the end (e.g. "Forgot password?") */
+.auth__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+/* "New here? Create an account" line under the form */
+.auth__switch {
+  padding-block-start: var(--s-4);
+  border-block-start: var(--border);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+/* Small print under a button */
+.auth__note {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+/* A message box that the script moves focus to */
+.auth__alert:focus {
+  outline: none;
+}
+
+/* Buttons inside the sample-account note */
+.auth__demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-start: var(--s-3);
+}
+
+/* "Check your inbox" state of the forgot-password page */
+.auth__done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.auth__done:focus {
+  outline: none;
+}
+
+.auth__done-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--c-success-soft);
+  color: var(--c-success);
+}
+
+.auth__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* ---------- Password strength (register page) ---------- */
+
+.pw-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.pw-meter__top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.pw-meter__bar {
+  flex: 1 1 auto;
+  block-size: 6px;
+}
+
+.pw-meter__label {
+  flex: none;
+  min-inline-size: 4.5em;
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  text-align: end;
+}
+
+/* The bar and the word take the colour of the score */
+.pw-meter[data-level="1"] .pw-meter__bar::before { background: var(--c-danger); }
+.pw-meter[data-level="2"] .pw-meter__bar::before { background: var(--c-warning); }
+.pw-meter[data-level="3"] .pw-meter__bar::before { background: var(--c-info); }
+.pw-meter[data-level="4"] .pw-meter__bar::before { background: var(--c-success); }
+
+.pw-meter[data-level="1"] .pw-meter__label { color: var(--c-danger); }
+.pw-meter[data-level="2"] .pw-meter__label { color: var(--c-warning); }
+.pw-meter[data-level="3"] .pw-meter__label { color: var(--c-info); }
+.pw-meter[data-level="4"] .pw-meter__label { color: var(--c-success); }
+
+/* The list of password tips; a tip turns green when it is met */
+.pw-rules {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.pw-rules__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.pw-rules__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin-block-start: .05em;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.pw-rules__mark > .icon {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.pw-rules__item.is-met {
+  color: var(--c-ink-2);
+}
+
+.pw-rules__item.is-met .pw-rules__mark {
+  border-color: var(--c-success);
+  background: var(--c-success);
+  color: var(--c-surface);
+}
+
+/* ---------- Side panel (wide screens only) ---------- */
+
+.auth__side {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .auth__main {
+    padding: var(--s-6);
+  }
+}
+
+@media (min-width: 900px) {
+  .auth__shell {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    max-inline-size: 60rem;
+  }
+
+  .auth__main {
+    padding: var(--s-7);
+  }
+
+  .auth__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+    min-inline-size: 0;
+    padding: var(--s-7);
+    border-inline-start: var(--border);
+    background: var(--c-surface-2);
+  }
+
+  .auth__art {
+    flex: none;
+    border: var(--border);
+  }
+
+  .auth__side-title {
+    font-size: var(--fs-xl);
+  }
+
+  .auth__benefits {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  /* The side panel's own icon tiles sit on a tinted panel: use the page surface */
+  .auth__side .feature__icon {
+    background: var(--c-surface);
+  }
+
+  .auth__side-foot {
+    margin-block-start: auto;
+    color: var(--c-muted);
+    font-size: var(--fs-sm);
+  }
+}

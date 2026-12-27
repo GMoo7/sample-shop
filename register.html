@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account</title>
+  <meta name="description" content="Create an account to follow your orders, save your addresses and keep your wishlist.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/auth.css">
+  <script src="js/boot.js" data-page="register"></script>
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+    <section class="section auth">
+      <div class="container">
+        <div class="auth__shell">
+
+          <div class="auth__main">
+            <header class="auth__head">
+              <span class="eyebrow" data-i18n>Join us</span>
+              <h1 class="auth__title" data-i18n>Create an account</h1>
+              <p class="auth__lead" data-i18n>It takes a minute and makes every order easier.</p>
+            </header>
+
+            <!-- Filled in by js/pages/register.js when the account could not be made -->
+            <div class="alert alert--error auth__alert" data-auth-error role="alert" tabindex="-1" hidden></div>
+
+            <!-- method="post": if the form is ever sent before the scripts are ready, the fields must not end up in the address bar -->
+            <form method="post" class="form" data-register-form novalidate>
+              <div class="form-field">
+                <label for="reg-name" data-i18n>Full name</label>
+                <input class="input" id="reg-name" name="name" type="text" autocomplete="name"
+                       data-rules="required|min:2|max:80">
+              </div>
+
+              <div class="form-field">
+                <label for="reg-email" data-i18n>Email</label>
+                <input class="input" id="reg-email" name="email" type="email" autocomplete="email" inputmode="email"
+                       autocapitalize="none" spellcheck="false" data-rules="required|email|max:120">
+              </div>
+
+              <div class="form-field">
+                <label for="reg-password" data-i18n>Password</label>
+                <div class="input-group">
+                  <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password"
+                         data-rules="required|min:8|max:128" aria-describedby="reg-password-help">
+                  <button type="button" class="btn btn--outline btn--icon" data-password-toggle="reg-password"
+                          aria-pressed="false" aria-label="Show password" data-i18n-attr="aria-label"></button>
+                </div>
+                <!-- Strength meter and tips: js/pages/register.js keeps them up to date -->
+                <div class="pw-meter" id="reg-password-help" data-pw-meter data-level="0">
+                  <div class="pw-meter__top">
+                    <div class="progress pw-meter__bar" data-pw-bar style="--value: 0%" aria-hidden="true"></div>
+                    <span class="pw-meter__label" data-pw-label aria-live="polite"></span>
+                  </div>
+                  <ul class="pw-rules" data-pw-rules></ul>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-confirm" data-i18n>Repeat password</label>
+                <input class="input" id="reg-confirm" name="confirm" type="password" autocomplete="new-password"
+                       data-rules="required|match:#reg-password" data-msg-required="Please type your password again">
+              </div>
+
+              <div class="form-field">
+                <label class="checkbox">
+                  <input type="checkbox" name="terms" data-rules="required" data-msg-required="Please accept the terms to create an account">
+                  <span><span data-i18n>I agree to the</span> <a class="link" href="terms.html" data-i18n>Terms &amp; conditions</a>
+                    <span data-i18n>and the</span> <a class="link" href="privacy.html" data-i18n>Privacy policy</a></span>
+                </label>
+              </div>
+
+              <div class="form-field">
+                <label class="checkbox">
+                  <input type="checkbox" name="newsletter">
+                  <span data-i18n>Send me news and offers by email (optional)</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--lg btn--block" data-i18n>Create account</button>
+            </form>
+
+            <p class="auth__switch">
+              <span data-i18n>Already have an account?</span>
+              <a class="link" href="login.html" data-keep-next data-i18n>Sign in</a>
+            </p>
+
+            <!-- Only shown while store.demoNotice is true in config/store.config.js -->
+            <div class="demo-note" data-demo-note hidden></div>
+          </div>
+
+          <aside class="auth__side" aria-labelledby="auth-side-title">
+            <div class="media media--16x9 auth__art"><img data-auth-art alt="" width="1200" height="600" decoding="async"></div>
+            <h2 class="auth__side-title" id="auth-side-title" data-i18n>What you get</h2>
+            <ul class="list-plain auth__benefits">
+              <li class="feature">
+                <span class="feature__icon" data-icon="package"></span>
+                <h3 class="feature__title" data-i18n>Follow your orders</h3>
+                <p class="feature__text" data-i18n>See every order, its status and its invoice in one place.</p>
+              </li>
+              <li class="feature">
+                <span class="feature__icon" data-icon="bolt"></span>
+                <h3 class="feature__title" data-i18n>Faster checkout</h3>
+                <p class="feature__text" data-i18n>Save your addresses once and reorder in a couple of clicks.</p>
+              </li>
+              <li class="feature">
+                <span class="feature__icon" data-icon="heart"></span>
+                <h3 class="feature__title" data-i18n>Keep your wishlist</h3>
+                <p class="feature__text" data-i18n>Save the pieces you like and come back to them any time.</p>
+              </li>
+              <li class="feature">
+                <span class="feature__icon" data-icon="shield"></span>
+                <h3 class="feature__title" data-i18n>Your details stay yours</h3>
+                <p class="feature__text" data-i18n>Download your data or change your details whenever you like.</p>
+              </li>
+            </ul>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

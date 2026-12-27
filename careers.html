@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers</title>
+  <meta name="description" content="Work with us: what it is like here, what we offer and the jobs that are open now.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="careers"></script>
+</head>
+<!--
+  CAREERS
+  - The open jobs are NOT typed here. They live in data/content.js (the "jobs"
+    list). Leave that list empty ( [] ) and this page shows a friendly
+    "no openings right now" message instead.
+  - "Apply by email" opens the visitor's email program with your address
+    (email in config/store.config.js) and the job title already filled in.
+  - Everything else (the introduction, the perks, how hiring works) is ordinary
+    text: change it to describe your own company.
+-->
+<body data-page="careers">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <h1 class="page-head__title">Work with us</h1>
+        <p class="page-head__text"><span data-fill="storeName">Our shop</span> is a small team of people who care about how homes feel. We design, make, sell and deliver furniture, and everyone here spends time with customers, whatever their job title.</p>
+        <p class="u-mt-4"><a class="btn btn--primary" href="#open-roles">See open roles</a></p>
+      </header>
+    </div>
+
+    <!-- What it is like here -->
+    <section class="section section--tint" aria-labelledby="perks-title">
+      <div class="container">
+        <h2 class="content-title" id="perks-title">What you can expect from us</h2>
+        <p>We would rather keep good people for ten years than hire new ones every year. So we try to be a good place to work.</p>
+        <div class="grid grid--3 u-mt-6">
+          <div class="feature" data-icon="clock">
+            <div>
+              <h3 class="feature__title">Hours that fit a life</h3>
+              <p class="feature__text">Rotas are fixed four weeks ahead, and nobody works more than one weekend day in a row. Office roles can work from home two days a week.</p>
+            </div>
+          </div>
+          <div class="feature" data-icon="tag">
+            <div>
+              <h3 class="feature__title">Fair pay, shown openly</h3>
+              <p class="feature__text">Every role has a published pay band, and we tell you the band before the first interview. Pay is reviewed every year.</p>
+            </div>
+          </div>
+          <div class="feature" data-icon="gift">
+            <div>
+              <h3 class="feature__title">Staff discount</h3>
+              <p class="feature__text">40% off everything we sell, plus first pick of showroom samples when a collection changes.</p>
+            </div>
+          </div>
+          <div class="feature" data-icon="award">
+            <div>
+              <h3 class="feature__title">Time to learn</h3>
+              <p class="feature__text">A yearly training budget and paid days in the workshop, so everyone knows how the furniture is actually made.</p>
+            </div>
+          </div>
+          <div class="feature" data-icon="leaf">
+            <div>
+              <h3 class="feature__title">Real time off</h3>
+              <p class="feature__text">25 days of paid holiday, plus your birthday. When you are off, you are off: we do not call or message.</p>
+            </div>
+          </div>
+          <div class="feature" data-icon="users">
+            <div>
+              <h3 class="feature__title">A team that eats together</h3>
+              <p class="feature__text">Friday lunch is on us, at a long table in the showroom. It is where most of our best ideas have started.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open roles -->
+    <section class="section" id="open-roles" aria-labelledby="roles-title">
+      <div class="container content-narrow">
+        <h2 class="content-title" id="roles-title">Open roles</h2>
+        <p data-jobs-intro>Choose a role to read more. To apply, send us your CV and a few lines about why the job suits you. There are no forms to fill in.</p>
+        <!-- Built by js/pages/careers.js from the "jobs" list in data/content.js -->
+        <div class="u-mt-5" data-jobs></div>
+      </div>
+    </section>
+
+    <!-- How hiring works -->
+    <section class="section section--tint" aria-labelledby="hiring-title">
+      <div class="container">
+        <h2 class="content-title" id="hiring-title">How hiring works</h2>
+        <p>Three steps, usually done within three weeks. We reply to everyone who applies.</p>
+        <ol class="num-steps num-steps--row u-mt-6">
+          <li>
+            <h3>You write to us</h3>
+            <p>Send your CV and a short note. We read every application ourselves and answer within one week.</p>
+          </li>
+          <li>
+            <h3>We talk</h3>
+            <p>A relaxed 30-minute call about the job, your experience and what you are looking for. Ask us anything.</p>
+          </li>
+          <li>
+            <h3>You visit</h3>
+            <p>Spend half a day with the team you would join, paid, so both sides can see whether it fits. Then we decide quickly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="banner banner--accent">
+          <div>
+            <h2>Nothing that fits right now?</h2>
+            <p>We are always glad to hear from makers, drivers, stylists and people who are simply good with customers. Tell us what you do well and we will keep your details for when something opens.</p>
+          </div>
+          <a class="btn btn--secondary" data-open-application href="contact.html">Write to us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

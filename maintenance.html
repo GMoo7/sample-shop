@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Back soon</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="maintenance"></script>
+</head>
+<!--
+  "BACK SOON" PAGE (maintenance)
+  A stand-alone page to show while the shop is closed for a short time, for
+  example while you add a new collection or move to a new web host. It has no
+  header, footer or cart on purpose.
+
+  HOW TO USE IT
+  1. Change the text below if you like.
+  2. Set when you will be back. Find the line with  data-countdown="+3d"
+     and replace  +3d  with a real date and time, written like this:
+         data-countdown="2027-03-01T09:00:00"     (1 March 2027, 9 in the morning)
+     "+3d" just means "three days from now" and starts again every time the
+     page is opened, so it is only good for trying the page out.
+     No date to promise? Delete the whole block marked "Countdown".
+  3. Send visitors here while you work. The simplest way: rename your
+     index.html to index-real.html, and save a copy of this file as index.html.
+     When you are done, put the files back. (Many web hosts also have a
+     "maintenance mode" setting where you can choose this page.)
+
+  The shop name and email address come from config/store.config.js.
+-->
+<body data-page="maintenance" data-layout="none">
+  <main id="main" class="maintenance">
+    <div class="maintenance__box">
+      <p class="maintenance__logo" data-fill="storeName">Our shop</p>
+
+      <div class="stack">
+        <h1 class="maintenance__title">We are tidying up</h1>
+        <p class="maintenance__text">The shop is closed for a short while so we can make it better. Orders you have already placed are safe and on their way as normal.</p>
+      </div>
+
+      <!-- Countdown: delete from here ... -->
+      <div class="stack stack--sm" data-countdown-wrap>
+        <p class="eyebrow">We open again in</p>
+        <div data-countdown="+3d" data-countdown-done="Any minute now. Please try again shortly."></div>
+      </div>
+      <!-- ... to here if you do not want to promise a date. -->
+
+      <form class="maintenance__form" data-maintenance-newsletter novalidate>
+        <label class="label" for="maintenance-email">Tell me when you are back</label>
+        <div class="input-group">
+          <input class="input" id="maintenance-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" required>
+          <button class="btn btn--primary" type="submit">Notify me</button>
+        </div>
+        <p class="maintenance__status" role="status" data-maintenance-status></p>
+      </form>
+
+      <p class="maintenance__foot">Need us before then? Write to <a class="link" data-fill="email" data-fill-href="email" href="contact.html">our team</a><span data-phone-part hidden> or call <a class="link" data-fill="phone" data-fill-href="phone" href="contact.html">us</a></span>.</p>
+    </div>
+  </main>
+  <noscript><p class="noscript">We are closed for a short while. Please come back soon.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us</title>
+  <meta name="description" content="Questions about a product, an order or a return? Send us a message, call or email.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="contact"></script>
+</head>
+<!--
+  CONTACT PAGE
+  - Your email, phone, address and opening hours come from config/store.config.js
+    (the "store" block). Do not type them here.
+  - The topics in the drop-down list are ordinary <option> lines: add, remove or
+    reword them. Keep value="order" and value="returns" if you can: other pages
+    link here with contact.html?topic=returns and contact.html?order=NK-10001.
+  - Where messages go: see the note at the top of js/pages/contact.js.
+-->
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <h1 class="page-head__title">Contact us</h1>
+        <p class="page-head__text">A question about a product, an order or a return? Write to us here and a real person will answer, usually within one working day.</p>
+      </header>
+
+      <div class="sidebar-layout sidebar-layout--end">
+
+        <!-- The form -->
+        <div class="sidebar-layout__main">
+          <div class="card">
+            <div class="card__body">
+              <h2 class="card__title">Send us a message</h2>
+
+              <form class="form" data-contact-form novalidate>
+                <div class="form-row">
+                  <div class="form-field form-field--required">
+                    <label for="contact-name">Your name</label>
+                    <input class="input" id="contact-name" name="name" type="text" autocomplete="name" data-rules="required|max:80">
+                  </div>
+                  <div class="form-field form-field--required">
+                    <label for="contact-email">Email address</label>
+                    <input class="input" id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" data-rules="required|email|max:120">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-field form-field--required">
+                    <label for="contact-topic">What is it about?</label>
+                    <select class="select" id="contact-topic" name="topic" data-rules="required" data-msg="Please choose a topic">
+                      <option value="">Choose a topic</option>
+                      <option value="order">An order I placed</option>
+                      <option value="delivery">Delivery</option>
+                      <option value="returns">A return or refund</option>
+                      <option value="product">A question about a product</option>
+                      <option value="damaged">Something arrived damaged</option>
+                      <option value="trade">Trade and bulk orders</option>
+                      <option value="other">Something else</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-order">Order number <span class="text-muted">(if you have one)</span></label>
+                    <input class="input" id="contact-order" name="order" type="text" autocomplete="off" data-rules="max:40" aria-describedby="contact-order-hint">
+                    <p class="form-hint" id="contact-order-hint">It is in your confirmation email.</p>
+                  </div>
+                </div>
+                <div class="form-field form-field--required">
+                  <label for="contact-message">Your message</label>
+                  <textarea class="textarea" id="contact-message" name="message" rows="6" data-rules="required|min:10|max:3000" data-msg-min="Please tell us a little more (at least 10 characters)"></textarea>
+                </div>
+                <div class="form-field">
+                  <label class="checkbox">
+                    <input type="checkbox" name="consent" data-rules="required" data-msg="Please tick this box so we can reply to you">
+                    <span>You may use my details to answer this message. See our <a class="link" href="privacy.html">privacy policy</a>.</span>
+                  </label>
+                </div>
+
+                <div class="alert alert--error" role="alert" data-contact-error hidden></div>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary btn--lg" type="submit">Send message</button>
+                </div>
+              </form>
+
+              <!-- Shown in place of the form after a message was sent -->
+              <div class="contact-done" data-contact-done hidden>
+                <span class="contact-done__icon" data-icon="check"></span>
+                <h2 tabindex="-1" data-contact-done-title>Thank you, your message is on its way</h2>
+                <p>We have it, and we will reply to <strong data-contact-done-email>your email address</strong>, usually within one working day.</p>
+                <p class="contact-done__ref">Your reference number: <strong data-contact-done-ref></strong></p>
+                <p class="text-muted text-sm">Please keep this number. If you write or call about the same thing, it helps us find your message quickly.</p>
+                <div class="cluster">
+                  <a class="btn btn--primary" href="shop.html">Back to the shop</a>
+                  <button class="btn btn--outline" type="button" data-contact-again>Send another message</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other ways to reach us -->
+        <aside class="sidebar-layout__aside stack" aria-label="Other ways to reach us">
+          <div class="card">
+            <div class="card__body">
+              <h2 class="card__title">Other ways to reach us</h2>
+              <div class="stack">
+              <div class="feature" data-icon="mail">
+                <h3>Email</h3>
+                <p><a data-fill-href="email" data-fill="email" href="#">our email address</a></p>
+              </div>
+              <div class="feature" data-icon="phone">
+                <h3>Phone</h3>
+                <p><a data-fill-href="phone" data-fill="phone" href="#">our phone number</a></p>
+              </div>
+              <div class="feature" data-icon="clock">
+                <h3>Opening hours</h3>
+                <p data-fill="hours">See our store page</p>
+              </div>
+              <div class="feature" data-icon="map-pin">
+                <h3>Address</h3>
+                <p><span data-fill="storeName">Our shop</span><br><span data-fill="address">See our store page</span></p>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- The map is a drawing. The pins come from the "stores" list in data/content.js. -->
+          <a class="map-panel" href="stores.html">
+            <span class="map-panel__canvas">
+            <svg class="map-art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect class="map-art__land" width="800" height="600"/>
+              <path class="map-art__water" d="M0 0h96c30 70-18 130 10 205s-22 150 6 225 4 120 22 170H0z"/>
+              <path class="map-art__park" d="M560 400c40-22 110-14 132 22s-6 86-58 94-96-14-104-50 2-52 30-66z"/>
+              <path class="map-art__park" d="M210 70c36-18 92-8 104 24s-20 62-62 66-70-14-74-42 10-38 32-48z"/>
+              <path class="map-art__river" stroke-width="26" d="M800 70C690 110 600 170 560 260S450 400 400 470s-80 90-110 130"/>
+              <g class="map-art__block">
+                <rect x="330" y="150" width="64" height="40" rx="6"/><rect x="330" y="198" width="40" height="34" rx="6"/>
+                <rect x="500" y="130" width="46" height="52" rx="6"/><rect x="170" y="200" width="70" height="36" rx="6"/>
+                <rect x="190" y="360" width="60" height="44" rx="6"/><rect x="262" y="372" width="44" height="50" rx="6"/>
+                <rect x="490" y="296" width="54" height="40" rx="6"/><rect x="680" y="250" width="70" height="46" rx="6"/>
+                <rect x="520" y="540" width="80" height="38" rx="6"/><rect x="690" y="440" width="60" height="40" rx="6"/>
+              </g>
+              <g class="map-art__road" stroke-width="6">
+                <path d="M300 0c10 120-20 200-8 262"/><path d="M640 196c10 84-10 144 12 206"/>
+                <path d="M150 470c130 30 230 90 270 130"/><path d="M560 0c10 80 40 150 80 196"/>
+                <path d="M118 150c102 20 182 10 352-30"/><path d="M462 520c118-20 238 0 338-20"/>
+              </g>
+              <g class="map-art__road" stroke-width="12">
+                <path d="M100 262c160-22 330-12 700-66"/><path d="M470 0c16 180-30 380-8 600"/>
+                <path d="M112 340c178-4 318 112 688 64"/>
+              </g>
+            </svg>
+            <span data-map-pins></span>
+            </span>
+            <span class="map-panel__caption"><strong>Rather talk in person?</strong> See all our stores and opening hours.</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Quick answers -->
+    <section class="section" aria-labelledby="quick-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title" id="quick-title">You may not need to wait for us</h2>
+            <p class="section__text">Most questions are answered on one of these pages.</p>
+          </div>
+        </div>
+        <div class="grid grid--3">
+          <a class="card card--hover link-card" href="faq.html">
+            <span class="link-card__icon" data-icon="help"></span>
+            <span><span class="link-card__title">Questions and answers</span>
+            <span class="link-card__text">Delivery costs, payment, returns and accounts, all in one place.</span></span>
+          </a>
+          <a class="card card--hover link-card" href="track-order.html">
+            <span class="link-card__icon" data-icon="truck"></span>
+            <span><span class="link-card__title">Track your order</span>
+            <span class="link-card__text">See where your order is with your order number and email address.</span></span>
+          </a>
+          <a class="card card--hover link-card" href="shipping-returns.html">
+            <span class="link-card__icon" data-icon="refresh"></span>
+            <span><span class="link-card__title">Delivery and returns</span>
+            <span class="link-card__text">How we deliver, what it costs and how to send something back.</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

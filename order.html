@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order details</title>
+  <meta name="description" content="The details of your order: items, status, delivery, payment and invoice.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/order.css">
+  <script src="js/boot.js" data-page="order"></script>
+</head>
+<body data-page="order">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+    <div class="container">
+      <div data-order-crumbs></div>
+      <!-- Filled in by js/pages/order.js from order.html?id=ORDER-NUMBER -->
+      <div class="order" data-order></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

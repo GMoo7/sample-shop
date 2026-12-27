@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart</title>
+  <meta name="description" content="Review the items in your cart, add a discount code or gift card and go to checkout.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/cart.css">
+  <script src="js/boot.js" data-page="cart"></script>
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="site-main">
+    <div class="container">
+      <header class="page-head cart-head">
+        <nav aria-label="Checkout progress" data-i18n-attr="aria-label">
+          <ol class="steps cart-head__steps">
+            <li class="steps__item is-active" aria-current="step" data-i18n>Cart</li>
+            <li class="steps__item" data-i18n>Details</li>
+            <li class="steps__item" data-i18n>Payment</li>
+            <li class="steps__item" data-i18n>Done</li>
+          </ol>
+        </nav>
+        <h1 class="page-head__title" data-i18n>Your cart</h1>
+        <p class="page-head__text" id="cart-intro" aria-live="polite"></p>
+      </header>
+
+      <!-- js/pages/cart.js draws the cart here -->
+      <div id="cart-root" class="cart-root" aria-busy="true"></div>
+    </div>
+
+    <!-- "You may also like": bestsellers that are not in the cart yet -->
+    <section class="section cart-suggest" id="cart-suggest" hidden>
+      <div class="container" id="cart-suggest-body"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   TRACK ORDER PAGE  -  layout that only track-order.html needs.
+   The form, cards, timeline, totals box and badges are shared components
+   (css/components.css, css/commerce.css). Colours and sizes come from
+   css/tokens.css, so a theme change is picked up here too.
+   ========================================================================== */
+
+/* ---------- Look-up form and the list of recent orders ---------- */
+
+.to-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-5);
+}
+
+.to-lookup {
+  max-inline-size: 760px;
+}
+
+.to-message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-block-start: var(--s-4);
+}
+
+.to-message[hidden] {
+  display: none;
+}
+
+.to-message .alert:focus {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.to-recent__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-block: var(--s-4) var(--s-3);
+}
+
+/* One recent order: a full-width button */
+.to-recent__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding: var(--s-2) var(--s-3);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.to-recent__item:hover {
+  border-color: var(--c-muted);
+}
+
+.to-recent__item:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.to-recent__item.is-current {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+
+.to-recent__main {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.to-recent__meta {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.to-recent__all {
+  display: inline-block;
+  font-size: var(--fs-sm);
+}
+
+/* ---------- The order that was found ---------- */
+
+.to-result {
+  margin-block-start: var(--s-6);
+  padding-block-start: var(--s-6);
+  border-block-start: var(--border);
+}
+
+.to-result__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-block-end: var(--s-5);
+}
+
+.to-result__title {
+  font-size: var(--fs-2xl);
+}
+
+.to-result__title:focus {
+  outline: none;
+}
+
+.to-result__title:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 4px;
+  border-radius: var(--r-sm);
+}
+
+.to-result__meta {
+  margin-block-start: var(--s-1);
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.to-main,
+.to-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.to-items {
+  padding-inline: var(--s-4);
+}
+
+.to-address {
+  color: var(--c-ink-2);
+  font-style: normal;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.to-address > strong {
+  color: var(--c-ink);
+}
+
+.to-kv dt,
+.to-kv dd {
+  padding-block: var(--s-2);
+}
+
+.to-muted {
+  color: var(--c-muted);
+}
+
+.to-help {
+  margin-block-start: var(--s-6);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 640px) {
+  .to-items {
+    padding-inline: var(--s-5);
+  }
+}
+
+/* Desktop: the recent orders sit beside the form */
+@media (min-width: 900px) {
+  .to-top:has(> .to-recent:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--s-7);
+  }
+}
+
+/* Room between a box title and the list of steps under it */
+.to-card .card__title + .timeline {
+  margin-block-start: var(--s-4);
+}

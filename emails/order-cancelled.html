@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Your order {{order_number}} has been cancelled</title>
+<!--
+  EMAIL TEMPLATE: Order cancelled
+  Send it when an order is cancelled, by the customer or by you. It confirms the refund.
+  Words in {{double_curly_braces}} are placeholders: your email service (or your own code) swaps them
+  for the real values before sending. The full list is in emails/README.md.
+  Colours: #b4532a buttons and links, #1f1b16 main text, #5c544a soft text, #faf7f2 page background,
+  #2f4a3c green accent. To restyle, search and replace a colour code in this file.
+  The logo is the text {{store_name}} near the top. Nothing in this file loads from the internet.
+-->
+<style>
+/* Only what cannot be written inline: the phone layout and dark-mode hints. */
+@media only screen and (max-width: 620px) {
+  .e-container { width: 100% !important; }
+  .e-pad { padding-left: 20px !important; padding-right: 20px !important; }
+  .e-col { display: block !important; width: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .e-tint .e-col, .e-line .e-col { padding-left: 20px !important; padding-right: 20px !important; }
+  .e-h1 { font-size: 26px !important; line-height: 32px !important; }
+  .e-btn { width: 100% !important; }
+  .e-btn a { display: block !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .e-bg { background-color: #17140f !important; }
+  .e-card { background-color: #211d17 !important; border-color: #3a3329 !important; }
+  .e-tint { background-color: #2b261e !important; }
+  .e-soft { background-color: #3a241a !important; }
+  .e-ink { color: #f3ede3 !important; }
+  .e-ink2 { color: #c9bfb0 !important; }
+  .e-muted { color: #978c7c !important; }
+  .e-line { border-color: #3a3329 !important; }
+  .e-link { color: #e07a4d !important; }
+}
+</style>
+</head>
+<body class="e-bg" style="margin:0;padding:0;width:100%;background-color:#faf7f2;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+
+<!-- Preheader: the short line shown after the subject in the inbox list. Hidden in the email itself. -->
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#faf7f2;">Your order has been cancelled. Nothing will be sent and nothing more will be charged.</div>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="e-bg" bgcolor="#faf7f2" style="background-color:#faf7f2;">
+<tr>
+<td align="center" style="padding:24px 12px 40px 12px;">
+
+<!-- 600px container -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="e-container e-card" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e6dfd3;">
+
+<!-- Colour bar and text logo -->
+<tr>
+<td bgcolor="#b4532a" height="6" style="background-color:#b4532a;height:6px;font-size:0;line-height:0;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" class="e-pad e-line" style="padding:24px 40px;border-bottom:1px solid #e6dfd3;">
+<a href="{{store_url}}" target="_blank" class="e-ink" style="font-family:Georgia, 'Times New Roman', serif;font-size:26px;line-height:32px;color:#1f1b16;text-decoration:none;">{{store_name}}</a>
+</td>
+</tr>
+
+<!-- Message -->
+<tr>
+<td class="e-pad" style="padding:36px 40px 8px 40px;">
+<p style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#b4532a;" class="e-link">Order cancelled</p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 16px 40px;">
+<h1 class="e-h1 e-ink" style="margin:0;font-family:Georgia, 'Times New Roman', serif;font-size:30px;line-height:38px;font-weight:normal;color:#1f1b16;">Your order was cancelled</h1>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<p class="e-ink2" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;color:#5c544a;">Hi {{customer_name}}, order {{order_number}} has been cancelled. Nothing will be sent, and nothing more will be charged.</p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="e-tint" bgcolor="#f3eee6" style="background-color:#f3eee6;border-radius:8px;">
+<tr>
+<td class="e-col" width="33%" valign="top" style="padding:16px 20px;">
+<p class="e-muted" style="margin:0 0 4px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#6f665a;">Order number</p>
+<p class="e-ink" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;font-weight:bold;color:#1f1b16;">{{order_number}}</p>
+</td>
+<td class="e-col" width="33%" valign="top" style="padding:16px 20px;">
+<p class="e-muted" style="margin:0 0 4px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#6f665a;">Order date</p>
+<p class="e-ink" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;font-weight:bold;color:#1f1b16;">{{order_date}}</p>
+</td>
+<td class="e-col" width="33%" valign="top" style="padding:16px 20px;">
+<p class="e-muted" style="margin:0 0 4px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#6f665a;">Refund</p>
+<p class="e-ink" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;font-weight:bold;color:#1f1b16;">{{order_total}}</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<p class="e-ink2" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;color:#5c544a;">If you have already paid, {{order_total}} is on its way back to the payment method you used. Depending on your bank it can take a few working days to show on your statement.</p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:8px 40px 8px 40px;">
+<h2 class="e-ink" style="margin:0;font-family:Georgia, 'Times New Roman', serif;font-size:20px;line-height:28px;font-weight:normal;color:#1f1b16;">Cancelled items</h2>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 8px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+<!-- ITEMS START : the two rows below are examples. Keep one row as the pattern and let your email service repeat it for every product, or replace everything down to ITEMS END with {{items}} -->
+<tr>
+<td width="56" valign="top" class="e-line" style="padding:12px 0;border-bottom:1px solid #e6dfd3;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="56" height="56" align="center" valign="middle" bgcolor="#f3eee6" class="e-tint" style="width:56px;height:56px;background-color:#f3eee6;border-radius:6px;font-family:Georgia, 'Times New Roman', serif;font-size:24px;line-height:56px;color:#b4532a;">O</td></tr></table>
+</td>
+<td valign="top" class="e-line" style="padding:12px 12px 12px 16px;border-bottom:1px solid #e6dfd3;">
+<p class="e-ink" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;font-weight:bold;color:#1f1b16;">Oslo lounge chair</p>
+<p class="e-muted" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:22px;color:#6f665a;">Colour: Oat &nbsp;&middot;&nbsp; Qty 1</p>
+</td>
+<td align="right" valign="top" class="e-line e-ink" style="padding:12px 0;border-bottom:1px solid #e6dfd3;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;color:#1f1b16;white-space:nowrap;">$249.00</td>
+</tr>
+<tr>
+<td width="56" valign="top" class="e-line" style="padding:12px 0;border-bottom:1px solid #e6dfd3;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="56" height="56" align="center" valign="middle" bgcolor="#f3eee6" class="e-tint" style="width:56px;height:56px;background-color:#f3eee6;border-radius:6px;font-family:Georgia, 'Times New Roman', serif;font-size:24px;line-height:56px;color:#b4532a;">L</td></tr></table>
+</td>
+<td valign="top" class="e-line" style="padding:12px 12px 12px 16px;border-bottom:1px solid #e6dfd3;">
+<p class="e-ink" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;font-weight:bold;color:#1f1b16;">Linen cushion cover</p>
+<p class="e-muted" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:14px;line-height:22px;color:#6f665a;">Colour: Moss &nbsp;&middot;&nbsp; Qty 2</p>
+</td>
+<td align="right" valign="top" class="e-line e-ink" style="padding:12px 0;border-bottom:1px solid #e6dfd3;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:24px;color:#1f1b16;white-space:nowrap;">$48.00</td>
+</tr>
+<!-- ITEMS END -->
+</table>
+</td>
+</tr>
+<tr>
+<td height="16" style="height:16px;font-size:0;line-height:0;">&nbsp;</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<p class="e-ink2" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;color:#5c544a;">Did not ask for this? Write to <a href="mailto:{{support_email}}" class="e-link" style="color:#b4532a;text-decoration:underline;">{{support_email}}</a> and we will look into it straight away.</p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:8px 40px 32px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="e-btn" align="center" style="margin:0 auto;">
+<tr>
+<td align="center" bgcolor="#b4532a" style="background-color:#b4532a;border-radius:8px;mso-padding-alt:14px 32px;">
+<a href="{{store_url}}" target="_blank" style="display:inline-block;padding:14px 32px;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:8px;mso-padding-alt:0;">Visit the shop</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="font-size:0;line-height:0;" height="16">&nbsp;</td>
+</tr>
+
+</table>
+
+<!-- Footer -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="e-container" style="width:100%;max-width:600px;">
+<tr>
+<td align="center" class="e-pad e-muted" style="padding:28px 40px 0 40px;font-family:Arial, Helvetica, sans-serif;font-size:13px;line-height:21px;color:#6f665a;">
+<span class="e-ink2" style="font-weight:bold;color:#5c544a;">{{store_name}}</span><br>
+{{store_address}}<br>
+Questions? Write to <a href="mailto:{{support_email}}" class="e-muted" style="color:#6f665a;text-decoration:underline;">{{support_email}}</a><br><br>
+You are receiving this email because you placed an order with {{store_name}}.<br>
+<a href="{{browser_url}}" target="_blank" class="e-muted" style="color:#6f665a;text-decoration:underline;">View in browser</a><br><br>
+&copy; {{year}} {{store_name}}
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

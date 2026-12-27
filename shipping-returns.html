@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery and returns</title>
+  <meta name="description" content="Delivery options, prices and times, the countries we deliver to and how to return an item.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="shipping-returns"></script>
+</head>
+<!--
+  DELIVERY AND RETURNS
+  This is sample policy text. Read every line and change it to what your shop
+  really offers. Keep it in step with the answers on the FAQ page (data/content.js).
+
+  You do NOT type prices or times here:
+  - The delivery table and the list of countries are built from the "shipping"
+    block in config/store.config.js.
+  - <span data-fill="returnDays">...</span> and friends are replaced by your
+    settings. Names you can use: storeName, email, phone, hours, freeThreshold,
+    standardPrice, standardEta, expressPrice, expressEta, pickupEta, codFee,
+    returnDays, refundDays, damageDays.
+  - The grey "sample text" note at the top disappears when you set
+    demoNotice: false in config/store.config.js.
+-->
+<body data-page="shipping-returns">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <h1 class="page-head__title">Delivery and returns</h1>
+        <p class="page-head__text">How your order gets to you, what it costs, and what to do if something is not right. No small print: if anything here is unclear, <a href="contact.html">ask us</a>.</p>
+      </header>
+
+      <p class="demo-note u-mb-5" data-demo-note hidden>Sample policy text. Change the wording in <code>shipping-returns.html</code> so it says what your shop really offers.</p>
+
+      <nav aria-label="On this page">
+        <ul class="jump-links">
+          <li><a class="chip" href="#delivery">Delivery options</a></li>
+          <li><a class="chip" href="#countries">Where we deliver</a></li>
+          <li><a class="chip" href="#returns">Returns</a></li>
+          <li><a class="chip" href="#refunds">Refunds</a></li>
+          <li><a class="chip" href="#exchanges">Exchanges</a></li>
+          <li><a class="chip" href="#damaged">Damaged or faulty items</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Delivery -->
+    <section class="section" id="delivery" aria-labelledby="delivery-title">
+      <div class="container">
+        <div class="sidebar-layout sidebar-layout--end">
+          <div class="sidebar-layout__main stack stack--lg">
+            <div>
+              <h2 class="content-title" id="delivery-title">Delivery options</h2>
+              <p>Choose how you would like to receive your order at checkout. The price is shown before you pay.</p>
+            </div>
+
+            <!-- Built by js/pages/shipping-returns.js from config/store.config.js -->
+            <div class="table-wrap" data-delivery-table></div>
+
+            <div class="prose">
+              <h3>When your order ships</h3>
+              <p>Orders placed before 2 pm on a working day leave us the same day. You get an email with a tracking link as soon as the parcel is on its way, and you can follow it any time on the <a href="track-order.html">track your order</a> page.</p>
+              <h3>Sofas, beds, tables and other large pieces</h3>
+              <p>Large furniture is brought by a two-person team to the room of your choice. Once your order is ready we contact you to agree a delivery day, so you never have to wait in for nothing. Please measure doorways and stairs before you order: it is the most common reason a sofa has to go back.</p>
+              <h3>Collecting from a store</h3>
+              <p>Store pickup is free. Your order will be <span data-fill="pickupEta">ready soon</span>, and we email you the moment it can be collected. Bring your order number. See <a href="stores.html">our stores and opening hours</a>.</p>
+            </div>
+          </div>
+
+          <aside class="sidebar-layout__aside stack" aria-label="Good to know">
+            <div class="info-box" data-free-box>
+              <h3>Free standard delivery</h3>
+              <p>On every order over <strong data-fill="freeThreshold">a set amount</strong>. Your cart shows how much more you need.</p>
+            </div>
+            <div class="info-box" data-cod-box>
+              <h3>Cash on delivery</h3>
+              <p>Pay the driver when your order arrives. A handling fee of <strong data-fill="codFee">a small amount</strong> is added and shown at checkout.</p>
+            </div>
+            <div class="info-box">
+              <h3>Not at home?</h3>
+              <p>The courier leaves a card and tries again the next working day, or you can pick a new day with the tracking link.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countries -->
+    <section class="section section--tint" id="countries" aria-labelledby="countries-title">
+      <div class="container">
+        <h2 class="content-title" id="countries-title">Where we deliver</h2>
+        <p>We currently deliver to these countries. You choose yours at checkout.</p>
+        <!-- Built from shipping.countries in config/store.config.js -->
+        <ul class="country-list u-mt-5" data-country-list></ul>
+        <p class="text-muted text-sm u-mt-4">For deliveries outside our home country, customs may charge import duty or tax when the parcel arrives. That charge is set by your country, not by us, and is paid by the person receiving the order. Do not see your country? <a href="contact.html?topic=delivery">Ask us</a> and we will see what we can do.</p>
+      </div>
+    </section>
+
+    <!-- Returns -->
+    <section class="section" id="returns" aria-labelledby="returns-title">
+      <div class="container">
+        <h2 class="content-title" id="returns-title">Returns</h2>
+        <p>Changed your mind? You can return any item within <strong><span data-fill="returnDays">30</span> days</strong> of delivery for a refund. Items should be unused and, where possible, in their original packaging.</p>
+
+        <ol class="num-steps num-steps--row u-mt-6">
+          <li>
+            <h3>Tell us</h3>
+            <p><a href="contact.html?topic=returns">Contact us</a> with your order number and what you would like to send back. You do not need to give a reason, though it helps us improve.</p>
+          </li>
+          <li>
+            <h3>Pack it up</h3>
+            <p>Put the item back in its original packaging if you still have it, or in any sturdy box. Include the delivery note or write your order number inside.</p>
+          </li>
+          <li>
+            <h3>Send it back</h3>
+            <p>We email you a returns label for smaller items. For furniture we arrange a collection on a day that suits you.</p>
+          </li>
+          <li>
+            <h3>Get your refund</h3>
+            <p>We check the item when it arrives and refund you within <span data-fill="refundDays">5</span> business days, to the payment method you used.</p>
+          </li>
+        </ol>
+
+        <div class="do-dont u-mt-6">
+          <div class="do-dont__col do-dont__col--do">
+            <h3 class="do-dont__title">You can return</h3>
+            <ul class="check-list">
+              <li>Anything unused, within <span data-fill="returnDays">30</span> days of delivery</li>
+              <li>Furniture as well as small items: we collect large pieces from you</li>
+              <li>Sale items, on the same terms as everything else</li>
+              <li>Gifts: the refund goes to the person who paid</li>
+            </ul>
+          </div>
+          <div class="do-dont__col do-dont__col--dont">
+            <h3 class="do-dont__title">We cannot take back</h3>
+            <ul class="cross-list">
+              <li>Items sent back after the <span data-fill="returnDays">30</span> days have passed</li>
+              <li>Candles that have been lit and textiles that have been washed</li>
+              <li>Gift cards</li>
+              <li>Items damaged by use, unless they were faulty</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Refunds, exchanges, damaged -->
+    <section class="section section--tint" aria-label="Refunds, exchanges and damaged items">
+      <div class="container">
+        <div class="grid grid--3">
+          <div class="info-box" id="refunds">
+            <h2>Refunds</h2>
+            <p>We refund you within <span data-fill="refundDays">5</span> business days of the item reaching us, using the payment method you paid with. Your bank may need a few more days to show it.</p>
+            <p>Orders paid by cash on delivery are refunded by bank transfer: we will ask you for your account details.</p>
+          </div>
+          <div class="info-box" id="exchanges">
+            <h2>Exchanges</h2>
+            <p>Want a different colour or size? The quickest way is to return the item for a refund and place a new order, so the piece you want is reserved straight away.</p>
+            <p>If you would rather we arrange the swap for you, <a href="contact.html?topic=returns">tell us</a> and we will take care of it.</p>
+          </div>
+          <div class="info-box" id="damaged">
+            <h2>Damaged or faulty items</h2>
+            <p>We are sorry if that happens. Contact us within <span data-fill="damageDays">7</span> days of delivery with your order number and a photo.</p>
+            <p>We will send a replacement or refund you in full, whichever you prefer, at no cost to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="banner banner--accent">
+          <div>
+            <h2>Need a hand with a delivery or a return?</h2>
+            <p>Write to <a class="link" data-fill-href="email" data-fill="email" href="contact.html">us</a> or call <a class="link" data-fill-href="phone" data-fill="phone" href="contact.html">our team</a>. Have your order number ready and we will sort it out.</p>
+          </div>
+          <div class="cluster">
+            <a class="btn btn--secondary" href="contact.html?topic=returns">Start a return</a>
+            <a class="btn btn--outline" href="faq.html">Read the FAQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

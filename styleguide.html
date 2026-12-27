@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide</title>
+  <meta name="description" content="A living reference of this shop's design system: colours, type, components, icons and drawings, each with the code to copy.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/styleguide.css">
+  <script src="js/boot.js" data-page="styleguide"></script>
+</head>
+<body data-page="styleguide">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <!--
+    STYLE GUIDE  -  a reference page for the shop owner and for developers, not for customers.
+    The examples inside each section are drawn by js/pages/styleguide.js.
+    To add a section: copy one <section> block below, give it a new id and data-sg-section name,
+    add a link to it in the menu, and add a builder with the same name in js/pages/styleguide.js.
+  -->
+  <main id="main" class="site-main">
+    <div class="container">
+
+      <div class="page-head">
+        <span class="eyebrow">For the owner and developers</span>
+        <h1 class="page-head__title">Style guide</h1>
+        <p class="page-head__text">Every colour, text style and building block of this shop in one place. Each example is the real thing, with the code to copy underneath. Change the theme and everything here follows.</p>
+      </div>
+
+      <div class="sidebar-layout sg-layout">
+
+        <aside class="sidebar-layout__aside sg-nav-wrap">
+          <nav class="sg-nav" aria-label="Style guide sections">
+            <ul class="sg-nav__list" id="sg-nav">
+              <li><a class="sg-nav__link" href="#sg-colours"><span class="sg-nav__num">1</span> Colours</a></li>
+              <li><a class="sg-nav__link" href="#sg-type"><span class="sg-nav__num">2</span> Type, space and shape</a></li>
+              <li><a class="sg-nav__link" href="#sg-components"><span class="sg-nav__num">3</span> Components</a></li>
+              <li><a class="sg-nav__link" href="#sg-interactive"><span class="sg-nav__num">4</span> Interactive parts</a></li>
+              <li><a class="sg-nav__link" href="#sg-commerce"><span class="sg-nav__num">5</span> Shop pieces</a></li>
+              <li><a class="sg-nav__link" href="#sg-icons"><span class="sg-nav__num">6</span> Icons</a></li>
+              <li><a class="sg-nav__link" href="#sg-art"><span class="sg-nav__num">7</span> Product drawings</a></li>
+              <li><a class="sg-nav__link" href="#sg-layout"><span class="sg-nav__num">8</span> Layout helpers</a></li>
+            </ul>
+            <div class="sg-nav__extra stack stack--sm text-sm">
+              <a class="link" href="emails/index.html">Email templates</a>
+              <a class="link" href="admin/customizer.html">Customizer</a>
+            </div>
+          </nav>
+        </aside>
+
+        <div class="sidebar-layout__main">
+
+          <section class="sg-section" id="sg-colours" data-sg-section="colours" aria-labelledby="sg-colours-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 1</span>
+              <h2 id="sg-colours-title">Colours</h2>
+              <p class="sg-section__text">All colours are CSS variables that start with <code>--c-</code>. Pages and components never use a raw colour code, so a new preset or dark mode restyles the whole shop. The values below are read live from this page.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-type" data-sg-section="type" aria-labelledby="sg-type-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 2</span>
+              <h2 id="sg-type-title">Type, space and shape</h2>
+              <p class="sg-section__text">Text styles, the font and size variables, the space scale, corner roundness and shadows. All of them live in <code>css/tokens.css</code>.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-components" data-sg-section="components" aria-labelledby="sg-components-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 3</span>
+              <h2 id="sg-components-title">Components</h2>
+              <p class="sg-section__text">The static building blocks from <code>css/components.css</code>: buttons, form fields, labels, messages, cards and more. They need no script; write the HTML and they are styled.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-interactive" data-sg-section="interactive" aria-labelledby="sg-interactive-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 4</span>
+              <h2 id="sg-interactive-title">Interactive parts</h2>
+              <p class="sg-section__text">The moving parts run by <code>js/lib/ui.js</code> (styles in <code>css/ui.css</code>). Most are switched on with a <code>data-</code> attribute in the HTML; the rest are one function call.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-commerce" data-sg-section="commerce" aria-labelledby="sg-commerce-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 5</span>
+              <h2 id="sg-commerce-title">Shop pieces</h2>
+              <p class="sg-section__text">Product cards, prices, cart lines and the other pieces built by <code>js/lib/components.js</code> (styles in <code>css/commerce.css</code>). Each function returns HTML made from your products in <code>data/products.js</code>.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-icons" data-sg-section="icons" aria-labelledby="sg-icons-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 6</span>
+              <h2 id="sg-icons-title">Icons</h2>
+              <p class="sg-section__text">Line icons drawn in <code>js/lib/icons.js</code>. They take the colour of the text around them. Click an icon to copy its name.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-art" data-sg-section="art" aria-labelledby="sg-art-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 7</span>
+              <h2 id="sg-art-title">Product drawings</h2>
+              <p class="sg-section__text">Until you add real photos, <code>js/lib/art.js</code> draws every product from its <code>shape</code> and colour. Each shape has four views. Pick a colour to see them all in it.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+          <section class="sg-section" id="sg-layout" data-sg-section="layout" aria-labelledby="sg-layout-title">
+            <header class="sg-section__head">
+              <span class="eyebrow">Section 8</span>
+              <h2 id="sg-layout-title">Layout helpers</h2>
+              <p class="sg-section__text">The classes from <code>css/base.css</code> that place things on the page, and the small <code>u-</code> helpers from <code>css/utilities.css</code>. Everything is one column on phones and widens at 640, 900 and 1200 pixels.</p>
+            </header>
+            <div class="sg-section__body" data-sg-body></div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

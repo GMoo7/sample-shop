@@ -1,0 +1,573 @@
+/* ==========================================================================
+   ACCOUNT PAGE  (account.html)  -  the customer's own area: side menu,
+   overview, orders, addresses and profile.
+   Colours and sizes come from css/tokens.css. Safe to change: spacing, sizes.
+   ========================================================================== */
+
+.account {
+  padding-block: var(--s-4) var(--s-8);
+}
+
+/* ---------- Greeting at the top ---------- */
+
+.account-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding-block-end: var(--s-5);
+}
+
+.account-head__text {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.account-head__title {
+  font-size: var(--fs-2xl);
+  overflow-wrap: anywhere;
+}
+
+.account-head__meta {
+  margin-block-start: var(--s-1);
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Menu: a row of tabs on phones, a side menu on wide screens ---------- */
+
+.account__layout {
+  gap: var(--s-5);
+}
+
+.account-nav__tabs {
+  display: flex;
+  gap: var(--s-2);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 3px var(--gutter) var(--s-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.account-nav__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.account-nav__item {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s-2);
+  min-block-size: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: var(--border);
+  border-radius: var(--r-pill);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.account-nav__item:hover {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.account-nav__item[aria-selected="true"] {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.account-nav__item > [data-icon] {
+  display: inline-flex;
+  flex: none;
+}
+
+.account-nav__text {
+  flex: 1 1 auto;
+}
+
+.account-nav__count {
+  flex: none;
+}
+
+.account-nav__item[aria-selected="true"] .account-nav__count {
+  background: var(--c-surface);
+  color: var(--c-primary);
+}
+
+/* ---------- Sections ---------- */
+
+.account-panel:focus,
+.account-panel__title:focus {
+  outline: none;
+}
+
+.account-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-block-end: var(--s-4);
+}
+
+.account-panel__title {
+  font-size: var(--fs-xl);
+}
+
+.account-panel > .account-panel__title {
+  margin-block-end: var(--s-4);
+}
+
+.account-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* A heading row inside a card: title on one side, a small link or badge on the other */
+.account-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+}
+
+/* ---------- Overview ---------- */
+
+/* Three numbers: two side by side and one full width on phones, three in a row from tablets up */
+.account-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.account-stats > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.account-stat {
+  display: block;
+  padding: var(--s-4);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.account-stat {
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+a.account-stat:hover {
+  border-color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.account-stat .stat__value {
+  overflow-wrap: anywhere;
+}
+
+.account-stat__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  margin-block-end: var(--s-3);
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+/* Latest order */
+.account-latest__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.account-latest__id {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.account-latest__id:hover {
+  text-decoration: underline;
+}
+
+/* Small product pictures of an order */
+.account-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.account-thumb {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-2);
+}
+
+.account-thumb__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.account-thumb--more {
+  display: grid;
+  place-items: center;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.account-card-foot {
+  gap: var(--s-3);
+}
+
+/* An address written out */
+.account-address {
+  color: var(--c-ink-2);
+  font-style: normal;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.account-address__name {
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+
+/* Quick links */
+.account-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.account-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.account-link:hover {
+  border-color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.account-link__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--c-surface-2);
+  color: var(--c-primary);
+}
+
+.account-link__title {
+  display: block;
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+}
+
+.account-link__text {
+  display: block;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.account-link__arrow {
+  color: var(--c-muted);
+}
+
+/* ---------- Orders ---------- */
+
+.account-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.account-filter .chip {
+  min-block-size: 36px;
+}
+
+.account-filter__n {
+  opacity: .7;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-table__id {
+  font-weight: var(--fw-bold);
+}
+
+.orders-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.orders-table .u-nowrap {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phones: each order becomes a small card instead of a table row */
+@media (max-width: 639.98px) {
+  .orders-table,
+  .orders-table tbody,
+  .orders-table tr,
+  .orders-table th,
+  .orders-table td {
+    display: block;
+  }
+
+  .orders-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .orders-table tr {
+    padding: var(--s-4);
+    border-block-end: var(--border);
+  }
+
+  .orders-table tbody tr:last-child {
+    border-block-end: 0;
+  }
+
+  .orders-table tbody th,
+  .orders-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-1) 0;
+    border: 0;
+    text-align: end;
+  }
+
+  .orders-table [data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--c-muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-normal);
+    text-align: start;
+  }
+
+  .orders-table tbody td.orders-table__cell-actions {
+    padding-block-start: var(--s-3);
+  }
+
+  .orders-table__actions {
+    inline-size: 100%;
+  }
+
+  .orders-table__actions > .btn {
+    flex: 1 1 0;
+  }
+}
+
+/* ---------- Addresses ---------- */
+
+.address-card {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.address-card.is-default {
+  border-color: var(--c-primary);
+}
+
+.address-card__body {
+  flex: 1 1 auto;
+}
+
+.address-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.address-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--c-ink);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+}
+
+.address-card__actions {
+  justify-content: flex-start;
+  gap: var(--s-1) var(--s-2);
+  padding-block: var(--s-2);
+}
+
+/* ---------- Profile ---------- */
+
+.account-prefs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+.account-prefs__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+
+.account-prefs__text {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+
+.account-prefs__label {
+  display: block;
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+}
+
+.account-prefs__hint {
+  display: block;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.account-prefs__row + .account-prefs__row,
+.account-prefs > .form-row + .account-prefs__row {
+  padding-block-start: var(--s-5);
+  border-block-start: var(--border);
+}
+
+.account-form-msg:focus {
+  outline: none;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 640px) {
+  .account-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+
+  .account-stats > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .account-stat {
+    padding: var(--s-5);
+  }
+
+  .account-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .account__layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+
+  /* The tabs become a list down the side */
+  .account-nav {
+    padding: var(--s-2);
+    border: var(--border);
+    border-radius: var(--r-md);
+    background: var(--c-surface);
+  }
+
+  .account-nav__tabs {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .account-nav__links {
+    display: grid;
+    gap: 2px;
+    margin-block-start: var(--s-2);
+    padding-block-start: var(--s-2);
+    border-block-start: var(--border);
+  }
+
+  .account-nav__item {
+    inline-size: 100%;
+    padding: var(--s-2) var(--s-3);
+    border-color: transparent;
+    border-radius: var(--r-sm);
+    background: transparent;
+    font-size: var(--fs-md);
+    white-space: normal;
+  }
+
+  .account-nav__item:hover {
+    border-color: transparent;
+    background: var(--c-surface-2);
+  }
+
+  .account-nav__item[aria-selected="true"] {
+    border-color: transparent;
+  }
+}
+
+@media (min-width: 1200px) {
+  .account-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

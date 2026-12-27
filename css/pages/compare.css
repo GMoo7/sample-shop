@@ -1,0 +1,347 @@
+/* ==========================================================================
+   COMPARE PAGE  -  layout that only compare.html uses: the side-by-side
+   table (it scrolls sideways on phones, the first column stays in place),
+   the product at the top of each column and the "Add another product" tile.
+   Buttons, prices, stars and the empty state come from the shared CSS.
+   Safe to change: the column widths just below. Colours come from css/tokens.css.
+   ========================================================================== */
+
+.cmp-scroll {
+  --cmp-label: 104px;      /* width of the first column (row names) */
+  --cmp-col-min: 152px;    /* narrowest a product column may get */
+}
+
+@media (min-width: 640px) {
+  .cmp-scroll {
+    --cmp-label: 150px;
+    --cmp-col-min: 190px;
+  }
+}
+
+@media (min-width: 900px) {
+  .cmp-scroll {
+    --cmp-label: 180px;
+    --cmp-col-min: 200px;
+  }
+}
+
+/* Grey block shown while the page loads */
+.cmp-sk-short {
+  inline-size: 40%;
+  margin-block-start: var(--s-3);
+}
+
+/* ---------- Bar above the table ---------- */
+
+.cmp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  margin-block-end: var(--s-4);
+}
+
+.cmp-tools .switch.is-disabled {
+  color: var(--c-muted);
+  cursor: default;
+}
+
+.cmp-tools__clear {
+  color: var(--c-ink-2);
+}
+
+.cmp-tools__clear:hover {
+  color: var(--c-danger);
+}
+
+.cmp-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-block-end: var(--s-4);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.cmp-hint .icon {
+  flex: none;
+  color: var(--c-muted);
+}
+
+/* ---------- Table ---------- */
+
+/* The table scrolls sideways inside this box, never the whole page */
+.cmp-scroll {
+  position: relative;   /* keeps hidden screen-reader text inside the scrolling box */
+  margin-block-end: var(--s-8);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.cmp-scroll:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* Every product column gets the same width: an equal share of the page,
+   but never less than --cmp-col-min (then the table scrolls). */
+.cmp-table {
+  inline-size: calc(var(--cmp-label) + var(--cmp-cols) * max(var(--cmp-col-min), (100% - var(--cmp-label)) / var(--cmp-max)));
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-sm);
+}
+
+/* Newer browsers: the box is only as wide as its columns, so a table with
+   one or two products does not leave an empty area beside it. */
+.cmp-wrap {
+  container-type: inline-size;
+}
+
+@supports (inline-size: 1cqi) {
+  .cmp-scroll {
+    --cmp-col: max(var(--cmp-col-min), (100cqi - 2px - var(--cmp-label)) / var(--cmp-max));
+    max-inline-size: calc(var(--cmp-label) + var(--cmp-cols) * var(--cmp-col) + 2px);
+  }
+
+  .cmp-table {
+    inline-size: calc(var(--cmp-label) + var(--cmp-cols) * var(--cmp-col));
+  }
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: var(--s-3);
+  border-block-end: var(--border);
+  background: var(--c-surface);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.cmp-table td + td,
+.cmp-table th + td,
+.cmp-table th + th {
+  border-inline-start: var(--border);
+}
+
+.cmp-table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+/* First column: the row names. It stays in place while the rest scrolls. */
+.cmp-table .cmp-corner,
+.cmp-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  inline-size: var(--cmp-label);
+  background: var(--c-surface-2);
+  color: var(--c-ink-2);
+  font-weight: var(--fw-medium);
+}
+
+.cmp-table .cmp-corner {
+  z-index: 2;
+}
+
+/* Rows that differ, when "Highlight differences" is on */
+.cmp-table.is-highlight tr.is-diff > td {
+  background: color-mix(in srgb, var(--c-warning) 13%, var(--c-surface));
+}
+
+.cmp-table.is-highlight tr.is-diff > th {
+  background: color-mix(in srgb, var(--c-warning) 22%, var(--c-surface-2));
+  color: var(--c-ink);
+  box-shadow: inset 3px 0 0 var(--c-warning);
+}
+
+[dir="rtl"] .cmp-table.is-highlight tr.is-diff > th {
+  box-shadow: inset -3px 0 0 var(--c-warning);
+}
+
+.cmp-table .cmp-fill {
+  background: var(--c-surface);
+}
+
+/* ---------- Product at the top of a column ---------- */
+
+.cmp-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.cmp-product__image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  background: var(--c-surface-2);
+}
+
+.cmp-product__image img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.cmp-product__name {
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+}
+
+.cmp-product__name:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+/* Round buttons on the picture: remove (right) and wishlist (left) */
+.cmp-product__remove,
+.cmp-product__wish {
+  position: absolute;
+  inset-block-start: var(--s-2);
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+
+.cmp-product__remove {
+  inset-inline-end: var(--s-2);
+}
+
+.cmp-product__wish {
+  inset-inline-start: var(--s-2);
+}
+
+.cmp-product__remove:hover {
+  border-color: var(--c-danger);
+  color: var(--c-danger);
+}
+
+.cmp-product__wish:hover,
+.cmp-product__wish.is-active {
+  color: var(--c-primary);
+}
+
+/* "Add another product" tile */
+.cmp-table .cmp-col--add {
+  vertical-align: top;
+}
+
+.cmp-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  aspect-ratio: 1;
+  padding: var(--s-3);
+  border: 2px dashed color-mix(in srgb, var(--c-muted) 55%, var(--c-line));
+  border-radius: var(--r-sm);
+  color: var(--c-ink-2);
+  font-weight: var(--fw-medium);
+  text-align: center;
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+.cmp-add:hover {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+/* ---------- What goes in the cells ---------- */
+
+.cmp-none {
+  color: var(--c-muted);
+}
+
+.cmp-table .price {
+  font-size: var(--fs-md);
+}
+
+.cmp-table .stock-note {
+  margin: 0;
+}
+
+.cmp-row--buy > td {
+  vertical-align: middle;
+}
+
+.cmp-table .btn--block {
+  white-space: normal;
+}
+
+.cmp-colors,
+.cmp-list,
+.cmp-features {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.cmp-colors li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.cmp-dot {
+  flex: none;
+  cursor: default;
+}
+
+.cmp-list__name {
+  color: var(--c-muted);
+}
+
+.cmp-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.cmp-features .icon {
+  flex: none;
+  margin-block-start: .25em;
+  color: var(--c-success);
+}
+
+@media (min-width: 900px) {
+  .cmp-table th,
+  .cmp-table td {
+    padding: var(--s-4);
+  }
+}
+
+/* ---------- Notice when comparing is switched off ---------- */
+
+.cmp-notice {
+  max-inline-size: 640px;
+}
+
+.cmp-notice__cta {
+  margin-block: var(--s-5) var(--s-8);
+}

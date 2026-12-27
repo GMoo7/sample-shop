@@ -1,0 +1,453 @@
+/* ==========================================================================
+   CHECKOUT PAGE  -  layout that only checkout.html needs.
+   Fields, buttons, radio cards, alerts and the totals box are shared
+   components (css/components.css, css/commerce.css). Colours and sizes come
+   from css/tokens.css, so a theme change is picked up here too.
+   ========================================================================== */
+
+/* ---------- Heading with the progress steps ---------- */
+
+.co-head__steps {
+  max-inline-size: 560px;
+  margin-block-end: var(--s-5);
+}
+
+.co-layout {
+  gap: var(--s-5);
+  padding-block-end: var(--s-7);
+}
+
+/* ---------- The five steps ---------- */
+
+.co-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.co-step {
+  padding: var(--s-4);
+}
+
+.co-step__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-block-size: 44px;
+}
+
+.co-step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-inline-size: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.co-step__title:focus {
+  outline: none;
+}
+
+.co-step__title:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 4px;
+  border-radius: var(--r-sm);
+}
+
+/* The numbered circle; a tick once the step is finished */
+.co-step__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-surface);
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.co-step.is-open .co-step__num {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-primary-ink);
+}
+
+.co-step.is-done .co-step__num {
+  border-color: var(--c-success);
+  background: var(--c-success);
+  color: var(--c-surface);
+}
+
+/* A step that cannot be opened yet is quieter */
+.co-step.is-locked {
+  background: transparent;
+}
+
+.co-step.is-locked .co-step__title {
+  color: var(--c-muted);
+}
+
+.co-step__edit {
+  flex: none;
+  min-block-size: 44px;
+  padding-inline: var(--s-2);
+  font-size: var(--fs-sm);
+}
+
+/* Short summary of a finished step, lined up with its title */
+.co-step__summary {
+  padding-inline-start: calc(28px + var(--s-3));
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.co-step__summary > * + * {
+  margin-block-start: var(--s-1);
+}
+
+.co-step__muted {
+  color: var(--c-muted);
+}
+
+.co-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-block-start: var(--s-4);
+}
+
+.co-step__body > [hidden] {
+  display: none;
+}
+
+.co-step__body > .alert:focus {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Inside the steps ---------- */
+
+.co-fields,
+.co-guest {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.co-fields > [hidden],
+.co-guest > [hidden] {
+  display: none;
+}
+
+.co-account {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.co-account > svg {
+  flex: none;
+  color: var(--c-muted);
+}
+
+.co-optional {
+  color: var(--c-muted);
+  font-weight: var(--fw-normal);
+}
+
+.co-addresses,
+.co-options__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.co-billing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.co-billing[hidden] {
+  display: none;
+}
+
+.co-pickup-link {
+  font-size: var(--fs-sm);
+}
+
+.co-pickup-link > .link {
+  min-block-size: 44px;
+  text-align: start;
+}
+
+/* Delivery and payment choices: name on one side, price on the other */
+.co-option__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.co-option__main {
+  display: block;
+  min-inline-size: 0;
+}
+
+.co-option__price {
+  flex: none;
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.co-option__was {
+  color: var(--c-muted);
+  font-weight: var(--fw-normal);
+}
+
+.co-option__free {
+  color: var(--c-success);
+}
+
+.co-option__fee {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-normal);
+}
+
+/* The payment fields drawn by js/lib/payments.js */
+.co-pay-box:empty {
+  display: none;
+}
+
+/* The page shows one sample note with both test cards, so the short one from the library is hidden */
+.co-pay-box .demo-note {
+  display: none;
+}
+
+/* ---------- Step 5: review ---------- */
+
+.co-review__intro {
+  color: var(--c-ink-2);
+}
+
+.co-review__totals .summary {
+  padding: var(--s-4);
+  background: var(--c-surface-2);
+}
+
+.co-review__totals .summary__title {
+  font-size: var(--fs-lg);
+}
+
+/* The free-delivery bar belongs to the cart; here the totals are final */
+.co-review__totals .free-ship,
+.co-summary .free-ship {
+  display: none;
+}
+
+.co-notes {
+  min-block-size: 88px;
+}
+
+.co-place {
+  gap: var(--s-2);
+}
+
+.co-place__total::before {
+  content: "\00b7";
+  margin-inline-end: var(--s-2);
+}
+
+.co-place__total:empty {
+  display: none;
+}
+
+.co-review__note {
+  text-align: center;
+}
+
+/* ---------- Order summary column ---------- */
+
+.co-summary {
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+/* Phones: one bar that folds the summary open and shut */
+.co-summary__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--c-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.co-summary__toggle:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.co-summary__toggle-label {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-inline-size: 0;
+  color: var(--c-primary);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.co-summary__toggle-label svg {
+  flex: none;
+}
+
+.co-summary__toggle-total {
+  flex: none;
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.co-summary__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border-block-start: var(--border);
+}
+
+.co-summary__body > [hidden] {
+  display: none;
+}
+
+.co-summary.is-collapsed .co-summary__body {
+  display: none;
+}
+
+.co-summary__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.co-summary__head .summary__title {
+  margin-block-end: 0;
+}
+
+.co-summary__edit {
+  flex: none;
+  font-size: var(--fs-sm);
+}
+
+.co-lines .cart-line:first-child {
+  padding-block-start: var(--s-3);
+}
+
+/* The totals box sits inside the summary column: no second frame */
+.co-summary .summary {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.co-summary .summary__title {
+  display: none;
+}
+
+.co-summary__head .summary__title {
+  display: block;
+}
+
+.co-summary [data-part="totals"]:focus {
+  outline: none;
+}
+
+.co-gift__applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-sm);
+}
+
+.co-gift__applied > .summary__remove {
+  margin-inline-start: auto;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 640px) {
+  .co-step {
+    padding: var(--s-5);
+  }
+
+  .co-step__title {
+    font-size: var(--fs-xl);
+  }
+
+  .co-summary__toggle,
+  .co-summary__body {
+    padding-inline: var(--s-5);
+  }
+}
+
+/* ---------- Desktop: the summary is always open, beside the steps ---------- */
+
+@media (min-width: 900px) {
+  .co-layout {
+    gap: var(--s-6);
+  }
+
+  /* the summary comes first in the page (it is the fold-out on phones) but sits on the end side here */
+  .co-layout > .co-form {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .co-layout > .co-summary {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .co-summary--sticky {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--s-4));
+  }
+
+  .co-summary__toggle {
+    display: none;
+  }
+
+  .co-summary__body,
+  .co-summary.is-collapsed .co-summary__body {
+    display: flex;
+    padding: var(--s-5);
+    border-block-start: 0;
+  }
+}

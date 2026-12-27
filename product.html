@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product</title>
+  <meta name="description" content="Product details, pictures, options, delivery information and customer reviews.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/product.css">
+  <script src="js/boot.js" data-page="product"></script>
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <!--
+    PRODUCT PAGE  -  product.html?id=<product slug or id>
+    Everything on this page is built by js/pages/product.js from the product in
+    data/products.js and the settings in config/store.config.js.
+    The boxes below are only the places it is put into; the grey blocks show
+    while the page loads.
+  -->
+  <main id="main" class="site-main">
+
+    <!-- Breadcrumbs, pictures and the buy box -->
+    <div class="container">
+      <div id="product-crumbs"></div>
+      <div id="product-root">
+        <div class="pdp pdp--loading" aria-hidden="true">
+          <div class="pdp__media"><div class="skeleton skeleton--media"></div></div>
+          <div class="pdp__info stack">
+            <div class="skeleton skeleton--text pdp-sk-short"></div>
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--text pdp-sk-short"></div>
+            <div class="skeleton skeleton--text"></div>
+            <div class="skeleton skeleton--text"></div>
+            <div class="skeleton skeleton--btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs: description, specifications, delivery and returns, reviews -->
+    <section class="section pdp-details" id="product-details" hidden>
+      <div class="container" id="product-tabs"></div>
+    </section>
+
+    <!-- "You may also like" -->
+    <section class="section section--tint" id="product-related" hidden>
+      <div class="container" id="product-related-body"></div>
+    </section>
+
+    <!-- "Recently viewed" -->
+    <section class="section" id="product-recent" hidden>
+      <div class="container" id="product-recent-body"></div>
+    </section>
+
+    <!-- Phone only: the bar with "Add to cart" that stays at the bottom of the screen -->
+    <div id="product-sticky"></div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

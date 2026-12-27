@@ -1,0 +1,601 @@
+/* ==========================================================================
+   HOME PAGE  -  layout that only index.html uses (the bands built by
+   js/pages/home.js). Buttons, cards, product cards and the carousel come
+   from the shared files in css/.
+   Safe to change: spacing, sizes and how many columns each row has.
+   Colours come from css/tokens.css and the theme - change them there.
+   ========================================================================== */
+
+/* Two plain bands in a row: one gap between them, not two */
+.home-band.section:not(.section--tint) + .home-band.section:not(.section--tint) {
+  padding-block-start: 0;
+}
+
+/* ---------- Hero ---------- */
+
+.home-hero {
+  background: var(--c-surface-2);
+}
+
+.home-hero__visual {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.home-hero__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.home-hero__rating strong {
+  color: var(--c-ink);
+}
+
+/* Small bestseller card that sits on the hero picture */
+.home-hero__pick {
+  position: absolute;
+  inset-block-end: var(--s-3);
+  inset-inline-start: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  max-inline-size: calc(100% - var(--s-3) * 2);
+  padding: var(--s-2);
+  padding-inline-end: var(--s-4);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
+}
+
+.home-hero__pick:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.home-hero__pick-img {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--r-sm);
+  background: var(--c-surface-2);
+  object-fit: cover;
+}
+
+.home-hero__pick-body {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.home-hero__pick-label {
+  color: var(--c-primary);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.home-hero__pick-name {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-hero__pick .price__was,
+.home-hero__pick .price__off {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .home-hero__pick {
+    inset-block-end: var(--s-5);
+    inset-inline-start: calc(var(--s-5) * -1);
+    max-inline-size: 300px;
+  }
+
+  .home-hero__pick-img {
+    inline-size: 72px;
+    block-size: 72px;
+  }
+}
+
+/* ---------- Trust strip (delivery, returns, secure checkout, help) ---------- */
+
+.home-trust {
+  border-block-end: var(--border);
+  background: var(--c-surface);
+}
+
+.home-trust__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4) var(--s-5);
+  padding-block: var(--s-5);
+}
+
+.home-trust__item {
+  align-items: center;
+  column-gap: var(--s-3);
+}
+
+.home-trust__item .feature__title a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 480px) {
+  .home-trust__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-trust__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Shop by category ---------- */
+
+.home-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-3);
+}
+
+@media (min-width: 640px) {
+  .home-cats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-cats {
+    grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  }
+}
+
+/* ---------- Product carousel ---------- */
+
+/* The arrows sit beside the pictures, not beside the text under them */
+.home-products .carousel__btn {
+  inset-block-start: 32%;
+}
+
+@media (min-width: 640px) {
+  .home-products {
+    --carousel-gap: var(--s-5);
+  }
+}
+
+/* ---------- Sale banner ---------- */
+
+.home-sale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--c-primary-soft);
+}
+
+.home-sale__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+  min-inline-size: 0;
+  padding: var(--s-6) var(--s-5);
+}
+
+.home-sale__title {
+  margin-block-start: calc(var(--s-2) * -1);
+  font-size: var(--fs-3xl);
+}
+
+.home-sale__text {
+  max-inline-size: 44ch;
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+}
+
+.home-sale__ends {
+  margin-block-end: var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.home-sale__coupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* The code in a dashed "voucher" box with its copy button */
+.home-sale__code {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-3);
+  border: 1px dashed var(--c-primary);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+
+.home-sale__code code {
+  padding: 0;
+  background: none;
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  letter-spacing: .06em;
+}
+
+.home-sale__media {
+  position: relative;
+  order: -1;
+  aspect-ratio: 16 / 9;
+  min-inline-size: 0;
+}
+
+.home-sale__media img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Round "up to -30%" sticker on the picture */
+.home-sale__badge {
+  position: absolute;
+  inset-block-start: var(--s-4);
+  inset-inline-end: var(--s-4);
+  display: grid;
+  place-content: center;
+  inline-size: 84px;
+  block-size: 84px;
+  border-radius: 50%;
+  background: var(--c-sale);
+  color: var(--c-surface);
+  font-size: var(--fs-xs);
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(8deg);
+}
+
+.home-sale__badge strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+}
+
+@media (min-width: 900px) {
+  .home-sale {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .home-sale__body {
+    padding: var(--s-8) var(--s-7);
+  }
+
+  .home-sale__media {
+    order: 0;
+    aspect-ratio: auto;
+    min-block-size: 100%;
+  }
+
+  .home-sale__badge {
+    inline-size: 108px;
+    block-size: 108px;
+    font-size: var(--fs-sm);
+  }
+
+  .home-sale__badge strong {
+    font-size: var(--fs-2xl);
+  }
+}
+
+/* ---------- Featured (picture beside text) ---------- */
+
+.home-edit__media {
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+}
+
+.home-edit__media img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.home-edit__title {
+  margin-block-start: var(--s-2);
+  font-size: var(--fs-3xl);
+}
+
+.home-edit__points {
+  display: grid;
+  gap: var(--s-2);
+  color: var(--c-ink-2);
+}
+
+.home-edit__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.home-edit__points .icon {
+  margin-block-start: .2em;
+  color: var(--c-accent);
+}
+
+.home-edit__products {
+  border-block-start: var(--border);
+  padding-block-start: var(--s-4);
+}
+
+.home-edit__products-title {
+  margin-block-end: var(--s-2);
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.home-edit__product {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2);
+  margin-inline: calc(var(--s-2) * -1);
+  border-radius: var(--r-md);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.home-edit__product:hover {
+  background: var(--c-surface);
+}
+
+.home-edit__product-img {
+  flex: none;
+  inline-size: 56px;
+  block-size: 56px;
+  border: var(--border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  object-fit: cover;
+}
+
+.home-edit__product-body {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-size: var(--fs-sm);
+}
+
+.home-edit__product-name {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-edit__product > .icon {
+  color: var(--c-muted);
+}
+
+[dir="rtl"] .home-edit__product > .icon {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 900px) {
+  .home-edit__media img {
+    aspect-ratio: 1;
+  }
+}
+
+/* ---------- Customer quotes ---------- */
+
+/* position: relative keeps the hidden "5 out of 5" text inside its slide
+   (otherwise it escapes the carousel and makes the page scroll sideways) */
+.home-quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  block-size: 100%;
+  padding: var(--s-5);
+}
+
+.home-quote__text {
+  flex: 1 1 auto;
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+/* English text in a right-to-left shop reads in its own order (dir="auto") but stays on the right. */
+[dir="rtl"] .home-quote__text p {
+  text-align: right;
+}
+
+.home-quote__who {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.home-quote__meta {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.home-quote__meta strong {
+  color: var(--c-ink);
+}
+
+/* ---------- Brands row ---------- */
+
+.home-brands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--s-3);
+}
+
+.home-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  block-size: 100%;
+  min-block-size: 96px;
+  padding: var(--s-4) var(--s-3);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  text-align: center;
+  transition:
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.home-brand:hover {
+  border-color: var(--c-ink);
+}
+
+.home-brand__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.home-brand__count {
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Newsletter block ---------- */
+
+.home-news__form {
+  max-inline-size: 460px;
+}
+
+/* Phones: the button goes under the box so the address has room */
+@media (max-width: 479.98px) {
+  .home-news__form .input-group {
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+
+  .home-news__form .input-group > * {
+    inline-size: 100%;
+    margin-inline-start: 0;
+    border-radius: var(--r-md);
+  }
+}
+
+/* ---------- One-time newsletter pop-up ---------- */
+
+.modal--newsletter .modal__body {
+  padding: 0;
+}
+
+.home-popup__media img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.home-popup__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  color: var(--c-ink-2);
+  text-align: center;
+}
+
+.home-popup__body strong {
+  color: var(--c-ink);
+}
+
+.home-popup__title {
+  font-size: var(--fs-2xl);
+}
+
+.home-popup__form {
+  display: grid;
+  gap: var(--s-2);
+  inline-size: 100%;
+  margin-block-start: var(--s-2);
+}
+
+.home-popup__no {
+  min-block-size: 44px;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.home-popup__note {
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+}
+
+@media (min-width: 640px) {
+  .modal--newsletter.modal--sm .modal__panel {
+    max-inline-size: 720px;
+  }
+
+  .home-popup {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .home-popup__media {
+    position: relative;
+    min-block-size: 100%;
+  }
+
+  .home-popup__media img {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+
+  .home-popup__body {
+    align-items: flex-start;
+    padding: var(--s-7) var(--s-6);
+    text-align: start;
+  }
+}

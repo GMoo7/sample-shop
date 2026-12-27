@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift cards</title>
+  <meta name="description" content="Give the gift of choice. Check a gift card balance and see how to redeem a gift card at checkout.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/gift-cards.css">
+  <script src="js/boot.js" data-page="gift-cards"></script>
+</head>
+<body data-page="gift-cards">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="site-main">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-head__title" data-i18n>Gift cards</h1>
+        <p class="page-head__text" data-i18n>Not sure what they would like? A gift card lets them choose for themselves. It is sent as a code that works on everything in the shop.</p>
+      </header>
+
+      <div class="gc-top">
+        <!-- How a gift card works -->
+        <section class="gc-how" aria-labelledby="gc-how-title">
+          <h2 class="gc-title" id="gc-how-title" data-i18n>How it works</h2>
+          <ol class="list-plain gc-steps">
+            <li class="feature">
+              <span class="feature__icon" data-icon="gift"></span>
+              <h3 class="gc-step__title" data-i18n>1. Choose an amount</h3>
+              <p class="gc-step__text" data-i18n>Pick the value of the card. The person you give it to can spend it all at once or a little at a time.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" data-icon="mail"></span>
+              <h3 class="gc-step__title" data-i18n>2. They receive a code</h3>
+              <p class="gc-step__text" data-i18n>Every gift card is a code. Pass it on in a message, an email or a card of your own.</p>
+            </li>
+            <li class="feature">
+              <span class="feature__icon" data-icon="bag"></span>
+              <h3 class="gc-step__title" data-i18n>3. They redeem it at checkout</h3>
+              <p class="gc-step__text" data-i18n>The code is entered in the cart or at checkout and the amount comes off the total. What is left stays on the card.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Check a balance -->
+        <section class="card gc-balance" aria-labelledby="gc-balance-title">
+          <div class="card__body">
+            <h2 class="card__title" id="gc-balance-title" data-i18n>Check a balance</h2>
+            <form class="form" id="gc-balance-form" novalidate>
+              <div class="form-field form-field--required">
+                <label for="gc-code" data-i18n>Gift card code</label>
+                <div class="input-group">
+                  <input class="input" id="gc-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-rules="required|max:60" data-msg-required="Enter a gift card code.">
+                  <button type="submit" class="btn btn--primary" data-i18n>Check</button>
+                </div>
+              </div>
+            </form>
+            <div id="gc-balance-result" class="gc-balance__result" aria-live="polite" hidden></div>
+            <div id="gc-demo" class="demo-note gc-demo" hidden></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Amounts -->
+    <section class="section gc-amounts" aria-labelledby="gc-amounts-title">
+      <div class="container">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 class="section__title" id="gc-amounts-title" data-i18n>Choose an amount</h2>
+            <p class="section__text" data-i18n>Gift cards never expire and can be used on anything in the shop.</p>
+          </div>
+        </div>
+        <!-- The four cards are drawn by js/pages/gift-cards.js in the visitor's currency -->
+        <ul class="list-plain gc-grid" id="gc-amount-list"></ul>
+        <p class="form-hint gc-amounts__note" id="gc-amounts-note"></p>
+      </div>
+    </section>
+
+    <div class="container gc-bottom">
+      <!-- How to redeem -->
+      <section class="gc-redeem" aria-labelledby="gc-redeem-title">
+        <h2 class="gc-title" id="gc-redeem-title" data-i18n>How to redeem a gift card</h2>
+        <ol class="gc-redeem__list">
+          <li data-i18n>Add what you like to your cart.</li>
+          <li data-i18n>Open the cart, or go on to checkout, and find the "Gift card" box in the order summary.</li>
+          <li data-i18n>Type the code and press Apply. The amount is taken off your total straight away.</li>
+          <li data-i18n>If the order costs more than the card, pay the rest with any payment method. If it costs less, the rest stays on the card for next time.</li>
+        </ol>
+        <p class="cluster">
+          <a class="btn btn--primary" href="cart.html" data-i18n>Go to your cart</a>
+          <a class="btn btn--outline" href="shop.html" data-i18n>Browse the shop</a>
+        </p>
+      </section>
+
+      <!-- Questions -->
+      <section class="gc-faq" aria-labelledby="gc-faq-title">
+        <h2 class="gc-title" id="gc-faq-title" data-i18n>Questions about gift cards</h2>
+        <div class="accordion" data-accordion>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>Can I use a gift card together with a discount code?</span></button>
+            <div class="accordion__panel"><p data-i18n>Yes. The discount code lowers the price first, then the gift card pays for what is left, delivery and tax included.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>What happens if my order costs less than the card?</span></button>
+            <div class="accordion__panel"><p data-i18n>Only the amount of the order is taken from the card. The rest stays on it and you can use the same code again.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>What if my order costs more than the card?</span></button>
+            <div class="accordion__panel"><p data-i18n>The card pays its full balance and you pay the difference with any of the payment methods at checkout.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>Can I use more than one gift card on an order?</span></button>
+            <div class="accordion__panel"><p data-i18n>One gift card can be used per order. If you have several, use them on separate orders or contact us and we will help.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>Do gift cards expire?</span></button>
+            <div class="accordion__panel"><p data-i18n>No. A gift card keeps its balance until it is spent.</p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>What happens to the gift card if I return my order?</span></button>
+            <div class="accordion__panel"><p><span data-i18n>The part you paid with the gift card goes back onto the card. Anything you paid another way is refunded to that payment method.</span> <a class="link" href="shipping-returns.html" data-i18n>Read about returns</a></p></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__trigger" type="button"><span data-i18n>I lost my code. Can you help?</span></button>
+            <div class="accordion__panel"><p><span data-i18n>Send us the name and email address of the person who bought the card and we will look it up.</span> <a class="link" href="contact.html" data-i18n>Contact us</a></p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

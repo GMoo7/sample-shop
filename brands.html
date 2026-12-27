@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brands</title>
+  <meta name="description" content="An A to Z list of the brands and makers we stock, with a link to everything from each one.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/brands.css">
+  <script src="js/boot.js" data-page="brands"></script>
+</head>
+<body data-page="brands">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+    <!--
+      BRANDS PAGE
+      The list is made by js/pages/brands.js from the "brand" of every product in data/products.js,
+      so there is nothing to keep up to date here. Change the heading and the intro text below.
+    -->
+    <div class="container brands">
+      <div id="brands-crumbs"></div>
+
+      <header class="page-head brands-head">
+        <h1 class="page-head__title">Our brands</h1>
+        <p class="page-head__text">The workshops and studios behind the pieces we sell. We choose makers who use honest materials and stand behind their work. Pick one to see everything we stock from them.</p>
+        <p class="brands-head__count" id="brands-count"></p>
+      </header>
+
+      <nav class="brands-index" id="brands-index" aria-label="Brands A to Z" data-i18n-attr="aria-label"></nav>
+      <div id="brands-list"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

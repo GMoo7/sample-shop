@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>News from {{store_name}}</title>
+<!--
+  EMAIL TEMPLATE: Newsletter
+  A general layout for news: a big opening, a featured product, two stories and a discount code.
+  Words in {{double_curly_braces}} are placeholders: your email service (or your own code) swaps them
+  for the real values before sending. The full list is in emails/README.md.
+  Colours: #b4532a buttons and links, #1f1b16 main text, #5c544a soft text, #faf7f2 page background,
+  #2f4a3c green accent. To restyle, search and replace a colour code in this file.
+  The logo is the text {{store_name}} near the top. Nothing in this file loads from the internet.
+-->
+<style>
+/* Only what cannot be written inline: the phone layout and dark-mode hints. */
+@media only screen and (max-width: 620px) {
+  .e-container { width: 100% !important; }
+  .e-pad { padding-left: 20px !important; padding-right: 20px !important; }
+  .e-col { display: block !important; width: auto !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .e-tint .e-col, .e-line .e-col { padding-left: 20px !important; padding-right: 20px !important; }
+  .e-h1 { font-size: 26px !important; line-height: 32px !important; }
+  .e-btn { width: 100% !important; }
+  .e-btn a { display: block !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .e-bg { background-color: #17140f !important; }
+  .e-card { background-color: #211d17 !important; border-color: #3a3329 !important; }
+  .e-tint { background-color: #2b261e !important; }
+  .e-soft { background-color: #3a241a !important; }
+  .e-ink { color: #f3ede3 !important; }
+  .e-ink2 { color: #c9bfb0 !important; }
+  .e-muted { color: #978c7c !important; }
+  .e-line { border-color: #3a3329 !important; }
+  .e-link { color: #e07a4d !important; }
+}
+</style>
+</head>
+<body class="e-bg" style="margin:0;padding:0;width:100%;background-color:#faf7f2;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+
+<!-- Preheader: the short line shown after the subject in the inbox list. Hidden in the email itself. -->
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px;color:#faf7f2;">New arrivals, two stories from the journal and a small thank-you for reading.</div>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="e-bg" bgcolor="#faf7f2" style="background-color:#faf7f2;">
+<tr>
+<td align="center" style="padding:24px 12px 40px 12px;">
+
+<!-- 600px container -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="e-container e-card" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e6dfd3;">
+
+<!-- Colour bar and text logo -->
+<tr>
+<td bgcolor="#b4532a" height="6" style="background-color:#b4532a;height:6px;font-size:0;line-height:0;">&nbsp;</td>
+</tr>
+<tr>
+<td align="center" class="e-pad e-line" style="padding:24px 40px;border-bottom:1px solid #e6dfd3;">
+<a href="{{store_url}}" target="_blank" class="e-ink" style="font-family:Georgia, 'Times New Roman', serif;font-size:26px;line-height:32px;color:#1f1b16;text-decoration:none;">{{store_name}}</a>
+</td>
+</tr>
+
+<!-- Message -->
+<tr>
+<td class="e-pad" align="center" bgcolor="#2f4a3c" style="background-color:#2f4a3c;padding:44px 40px;">
+<p style="margin:0 0 10px 0;font-family:Arial, Helvetica, sans-serif;font-size:12px;line-height:18px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#e3ece6;">This month</p>
+<h1 class="e-h1" style="margin:0 0 12px 0;font-family:Georgia, 'Times New Roman', serif;font-size:32px;line-height:40px;font-weight:normal;color:#ffffff;">New season, new arrivals</h1>
+<p style="margin:0 0 24px 0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;color:#e3ece6;">Fresh pieces have just landed. Here is a first look, before they reach the front page.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="e-btn" align="center" style="margin:0 auto;">
+<tr>
+<td align="center" bgcolor="#b4532a" style="background-color:#b4532a;border-radius:8px;mso-padding-alt:14px 32px;">
+<a href="{{store_url}}" target="_blank" style="display:inline-block;padding:14px 32px;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:8px;mso-padding-alt:0;">See what is new</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:32px 40px 24px 40px;">
+<p class="e-ink2" style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:26px;color:#5c544a;">Hi {{customer_name}}, here is what has been happening at {{store_name}} this month.</p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:8px 40px 8px 40px;">
+<h2 class="e-ink" style="margin:0;font-family:Georgia, 'Times New Roman', serif;font-size:20px;line-height:28px;font-weight:normal;color:#1f1b16;">Featured this month</h2>
+</td>
+</tr>
+<tr>
+<td height="12" style="height:12px;font-size:0;line-height:0;">&nbsp;</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="e-line" style="border:1px solid #e6dfd3;border-radius:8px;">
+<tr>
+<td class="e-col e-soft" width="38%" align="center" valign="middle" bgcolor="#f6e6dd" style="background-color:#f6e6dd;padding:36px 12px;font-family:Georgia, 'Times New Roman', serif;font-size:15px;line-height:22px;font-style:italic;color:#b4532a;">{{product_name}}</td>
+<td class="e-col" valign="middle" style="padding:20px 24px;">
+<p class="e-ink" style="margin:0 0 6px 0;font-family:Georgia, 'Times New Roman', serif;font-size:20px;line-height:28px;color:#1f1b16;">{{product_name}}</p>
+<p class="e-ink2" style="margin:0 0 10px 0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;color:#5c544a;">Our pick of the month: well made, easy to live with, and already a favourite with early buyers.</p>
+<p style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;font-weight:bold;"><a href="{{product_url}}" target="_blank" class="e-link" style="color:#b4532a;text-decoration:underline;">Shop now</a></p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:8px 40px 24px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td class="e-line" style="border-top:1px solid #e6dfd3;font-size:0;line-height:0;" height="1">&nbsp;</td></tr></table>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:8px 40px 8px 40px;">
+<h2 class="e-ink" style="margin:0;font-family:Georgia, 'Times New Roman', serif;font-size:20px;line-height:28px;font-weight:normal;color:#1f1b16;">From the journal</h2>
+</td>
+</tr>
+<tr>
+<td height="12" style="height:12px;font-size:0;line-height:0;">&nbsp;</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<p class="e-ink" style="margin:0 0 6px 0;font-family:Georgia, 'Times New Roman', serif;font-size:20px;line-height:28px;color:#1f1b16;">How to choose a rug that fits the room</p>
+<p class="e-ink2" style="margin:0 0 8px 0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;color:#5c544a;">Size matters more than pattern. Three simple rules for getting it right the first time.</p>
+<p style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;font-weight:bold;"><a href="{{store_url}}" target="_blank" class="e-link" style="color:#b4532a;text-decoration:underline;">Read the story</a></p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<p class="e-ink" style="margin:0 0 6px 0;font-family:Georgia, 'Times New Roman', serif;font-size:20px;line-height:28px;color:#1f1b16;">Five ways to make a small space feel calm</p>
+<p class="e-ink2" style="margin:0 0 8px 0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;color:#5c544a;">Light, storage and one good chair: small changes that make a big difference.</p>
+<p style="margin:0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;font-weight:bold;"><a href="{{store_url}}" target="_blank" class="e-link" style="color:#b4532a;text-decoration:underline;">Read the story</a></p>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:0 40px 24px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="e-soft" bgcolor="#f6e6dd" style="background-color:#f6e6dd;border:2px dashed #b4532a;border-radius:8px;">
+<tr>
+<td align="center" style="padding:20px 20px;">
+<p class="e-ink2" style="margin:0 0 8px 0;font-family:Arial, Helvetica, sans-serif;font-size:15px;line-height:24px;color:#5c544a;">A thank-you for reading. Use this code on your next order:</p>
+<p class="e-ink" style="margin:0;font-family:'Courier New', Courier, monospace;font-size:22px;line-height:32px;font-weight:bold;letter-spacing:2px;word-break:break-all;color:#1f1b16;">{{coupon_code}}</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="e-pad" style="padding:8px 40px 32px 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="e-btn" align="center" style="margin:0 auto;">
+<tr>
+<td align="center" bgcolor="#b4532a" style="background-color:#b4532a;border-radius:8px;mso-padding-alt:14px 32px;">
+<a href="{{store_url}}" target="_blank" style="display:inline-block;padding:14px 32px;font-family:Arial, Helvetica, sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:8px;mso-padding-alt:0;">Visit the shop</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td style="font-size:0;line-height:0;" height="16">&nbsp;</td>
+</tr>
+
+</table>
+
+<!-- Footer -->
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="e-container" style="width:100%;max-width:600px;">
+<tr>
+<td align="center" class="e-pad e-muted" style="padding:28px 40px 0 40px;font-family:Arial, Helvetica, sans-serif;font-size:13px;line-height:21px;color:#6f665a;">
+<span class="e-ink2" style="font-weight:bold;color:#5c544a;">{{store_name}}</span><br>
+{{store_address}}<br>
+Questions? Write to <a href="mailto:{{support_email}}" class="e-muted" style="color:#6f665a;text-decoration:underline;">{{support_email}}</a><br><br>
+You are receiving this email because you signed up for news from {{store_name}}.<br>
+<a href="{{unsubscribe_url}}" target="_blank" class="e-muted" style="color:#6f665a;text-decoration:underline;">Unsubscribe</a> &nbsp;&middot;&nbsp; <a href="{{browser_url}}" target="_blank" class="e-muted" style="color:#6f665a;text-decoration:underline;">View in browser</a><br><br>
+&copy; {{year}} {{store_name}}
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

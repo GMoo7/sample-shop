@@ -1,0 +1,210 @@
+/* ==========================================================================
+   CART PAGE  -  layout that only cart.html needs.
+   The cart lines, the summary box, buttons and radio cards are shared
+   components (css/commerce.css, css/components.css). Colours and sizes come
+   from css/tokens.css, so a theme change is picked up here too.
+   ========================================================================== */
+
+/* ---------- Heading with the progress steps ---------- */
+
+.cart-head__steps {
+  max-inline-size: 560px;
+  margin-block-end: var(--s-5);
+}
+
+/* ---------- Page frame ---------- */
+
+.cart-root {
+  padding-block-end: var(--s-7);
+}
+
+.cart-main,
+.cart-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.cart-main > [hidden],
+.cart-side > [hidden] {
+  display: none;
+}
+
+/* Parts that only receive the focus after a redraw: no ring around a whole box */
+.cart-root [data-part]:focus {
+  outline: none;
+}
+
+.cart-root [data-part]:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 4px;
+  border-radius: var(--r-md);
+}
+
+/* ---------- Boxes: items, delivery, saved for later ---------- */
+
+.cart-box > .card__header {
+  flex-wrap: nowrap;
+}
+
+.cart-box__count {
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-normal);
+}
+
+.cart-box__clear {
+  flex: none;
+  min-block-size: 44px;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.cart-box__clear:hover {
+  color: var(--c-danger);
+}
+
+.cart-lines {
+  padding-inline: var(--s-4);
+}
+
+.cart-lines .cart-line.is-unavailable {
+  background: none;
+}
+
+.cart-lines .cart-line.is-unavailable .cart-line__name,
+.cart-lines .cart-line.is-unavailable .cart-line__unit {
+  color: var(--c-muted);
+}
+
+/* Saved for later: the row under the picture holds the two buttons */
+.cart-lines--saved .cart-line__actions {
+  grid-column: 2 / -1;
+  justify-content: flex-start;
+}
+
+.cart-saved:not([hidden]) {
+  margin-block-start: var(--s-5);
+}
+
+.cart-main > .cart-saved {
+  margin-block-start: 0;
+}
+
+/* ---------- Delivery choices ---------- */
+
+.cart-ship {
+  gap: var(--s-2);
+}
+
+.cart-ship + .form-hint {
+  margin-block-start: var(--s-3);
+}
+
+.ship-option__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.ship-option__main {
+  min-inline-size: 0;
+}
+
+.ship-option__price {
+  flex: none;
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.ship-option__was {
+  color: var(--c-muted);
+  font-weight: var(--fw-normal);
+}
+
+.ship-option__free {
+  color: var(--c-success);
+}
+
+/* ---------- Summary column ---------- */
+
+.cart-gift__applied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.cart-gift__text {
+  font-variant-numeric: tabular-nums;
+}
+
+.summary > .cart-continue {
+  margin-block-start: var(--s-2);
+}
+
+.cart-trust {
+  display: grid;
+  gap: var(--s-2);
+  padding-inline: var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.cart-trust__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.cart-trust__item > .icon {
+  margin-block-start: .1em;
+  color: var(--c-muted);
+}
+
+/* ---------- Sample-store hints (only shown while demoNotice is on) ---------- */
+
+.cart-hints__list {
+  display: grid;
+  gap: var(--s-2);
+  margin-block: var(--s-2);
+}
+
+.cart-hints__list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+}
+
+.cart-hints .chip {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Empty cart ---------- */
+
+.cart-empty {
+  padding-block-end: var(--s-4);
+}
+
+/* ---------- "You may also like" ---------- */
+
+.cart-suggest {
+  border-block-start: var(--border);
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 640px) {
+  .cart-lines {
+    padding-inline: var(--s-5);
+  }
+}

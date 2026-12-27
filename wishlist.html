@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist</title>
+  <meta name="description" content="The products you have saved for later.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/wishlist.css">
+  <script src="js/boot.js" data-page="wishlist"></script>
+</head>
+<body data-page="wishlist">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <!--
+    WISHLIST PAGE  -  wishlist.html
+    Shows the products the visitor saved with the heart button.
+    wishlist.html?items=p001,p002 shows a list somebody shared (read only).
+    Everything is built by js/pages/wishlist.js; the grey blocks show while it loads.
+  -->
+  <main id="main" class="site-main">
+    <div class="container">
+      <div id="wishlist-crumbs"></div>
+      <div id="wishlist-root">
+        <div class="page-head" aria-hidden="true">
+          <div class="skeleton skeleton--title"></div>
+          <div class="skeleton skeleton--text wish-sk-short"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions, shown when the list is empty -->
+    <section class="section section--tint" id="wishlist-more" hidden>
+      <div class="container" id="wishlist-more-body"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,805 @@
+/* ==========================================================================
+   BASE  -  the ground floor of every page: reset, text styles, links, images
+   and the layout helpers (container, section, grid, stack, cluster, split).
+   Safe to change: spacing and sizes. Colours come from css/tokens.css and the
+   theme, so change those there, not here.
+   ========================================================================== */
+
+/* ---------- Reset ---------- */
+
+/* Predictable box sizes everywhere */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page defaults: smooth anchor jumps that stop below the sticky header */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  scroll-padding-block-start: calc(var(--header-h) + var(--s-4));
+  scrollbar-color: var(--c-muted) transparent;
+}
+
+/* Body text */
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-normal);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* No default margins: spacing comes from .stack, .prose and the components */
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, dl, dd,
+figure, blockquote, pre, fieldset {
+  margin: 0;
+}
+
+/* Anything marked hidden stays hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Typography ---------- */
+
+/* Headings: display font, medium weight, tight lines */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  letter-spacing: -.01em;
+  color: var(--c-ink);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-xl); }
+h4 { font-size: var(--fs-lg); }
+
+/* Small headings use the body font */
+h5, h6 {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+b, strong {
+  font-weight: var(--fw-bold);
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+/* Code and keyboard text */
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: .9em;
+}
+
+code, kbd {
+  padding: .1em .35em;
+  border-radius: var(--r-sm);
+  background: var(--c-surface-2);
+}
+
+pre {
+  padding: var(--s-4);
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface-2);
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+mark {
+  padding: 0 .15em;
+  border-radius: 2px;
+  background: var(--c-warning-soft);
+  color: inherit;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+hr {
+  block-size: 0;
+  margin-block: var(--s-5);
+  border: 0;
+  border-block-start: var(--border);
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- Links ---------- */
+
+/* Links look like their surroundings unless styled (nav, cards, buttons) */
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+
+/* Plain links inside running text are shown as links (no class needed) */
+:where(.site-main) :where(p, dd, figcaption, label, small) > a:where(:not([class])) {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+:where(.site-main) :where(p, dd, figcaption, label, small) > a:where(:not([class])):hover {
+  color: var(--c-primary-hover);
+}
+
+/* .link: a visible text link anywhere (also works on a <button>) */
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-primary);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.link:hover {
+  color: var(--c-primary-hover);
+}
+
+/* ---------- Media ---------- */
+
+/* Pictures never overflow their box */
+img, picture, video, canvas, svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img, video {
+  block-size: auto;
+}
+
+iframe {
+  border: 0;
+}
+
+/* Embedded frames (maps, videos) never overflow their box.
+   Add class="no-fluid" to a frame that must keep its own width. */
+iframe:where(:not(.no-fluid)) {
+  max-inline-size: 100%;
+}
+
+/* Inline icon (from Shop.icon): sits on the text line, never squashed in flex rows */
+.icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* Icons written without a size get a size that follows the text */
+.icon:not([width]) {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}
+
+/* ---------- Form elements (bare) ---------- */
+
+/* Controls use the page font, not the browser's */
+button, input, select, textarea, optgroup {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button, select {
+  text-transform: none;
+}
+
+button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+}
+
+legend {
+  padding: 0;
+}
+
+fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+::placeholder {
+  color: var(--c-muted);
+  opacity: 1;
+}
+
+/* Remove the extra clear button some browsers add to search boxes */
+[type="search"]::-webkit-search-decoration,
+[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* ---------- Tables (bare) ---------- */
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+th {
+  font-weight: var(--fw-medium);
+  text-align: start;
+}
+
+/* ---------- Focus, selection, scrollbars ---------- */
+
+/* One focus ring for everything you can reach with the keyboard */
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Text selection colour */
+::selection {
+  background: var(--c-primary);
+  color: var(--c-primary-ink);
+}
+
+/* Thin, quiet scrollbars inside scrolling boxes (drawers, tables, menus) */
+:where(body *) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--c-line);
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-muted);
+  background-clip: content-box;
+}
+
+/* ---------- Page frame ---------- */
+
+/* Centred page width with side gutters */
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Narrow column for text pages, forms and checkout steps */
+.container--narrow {
+  max-inline-size: var(--container-narrow);
+}
+
+/* Main area: tall enough that the footer never floats mid-screen */
+.site-main {
+  display: block;
+  min-block-size: 60vh;
+}
+
+/* A page whose last block is a plain container still gets air above the footer */
+.site-main > .container:last-child {
+  padding-block-end: var(--s-8);
+}
+
+/* Section: one horizontal band of the page */
+.section {
+  padding-block: var(--s-7);
+}
+
+/* Tinted band, to separate one section from the next */
+.section--tint {
+  background: var(--c-surface-2);
+}
+
+/* Section heading row: title on one side, "view all" link on the other */
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  margin-block-end: var(--s-5);
+}
+
+.section__title {
+  font-size: var(--fs-2xl);
+}
+
+/* Optional intro line under a section title */
+.section__text {
+  max-inline-size: 60ch;
+  margin-block-start: var(--s-2);
+  color: var(--c-ink-2);
+}
+
+/* Page heading block at the top of inner pages */
+.page-head {
+  padding-block: var(--s-6) var(--s-5);
+}
+
+.page-head__title {
+  font-size: var(--fs-3xl);
+}
+
+.page-head__text {
+  max-inline-size: 62ch;
+  margin-block-start: var(--s-3);
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+}
+
+/* ---------- Layout helpers ---------- */
+
+/* Grid: equal columns. One column on phones, more on wider screens */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+}
+
+/* Extra: as many columns as fit (set --grid-min to change the minimum width) */
+.grid--auto {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 15rem)), 1fr));
+}
+
+/* Stack: children one under another with an even gap */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.stack--sm { gap: var(--s-2); }
+.stack--lg { gap: var(--s-6); }
+
+/* Buttons in a stack keep their own width unless they are block buttons */
+.stack > :where(.btn:not(.btn--block)) {
+  align-self: flex-start;
+}
+
+/* Cluster: a row of items that wraps (tags, buttons, meta info) */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* Split: two equal columns side by side, stacked on small screens */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.split--top {
+  align-items: start;
+}
+
+/* Sidebar layout: filters/menu beside the main content */
+.sidebar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-6);
+}
+
+.sidebar-layout__aside,
+.sidebar-layout__main {
+  min-inline-size: 0;
+}
+
+/* Thin line between blocks (works on <hr> or <div>) */
+.divider {
+  block-size: 0;
+  margin-block: var(--s-5);
+  border: 0;
+  border-block-start: var(--border);
+}
+
+/* ---------- Breakpoints for the layout helpers ---------- */
+
+@media (min-width: 480px) {
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .grid {
+    gap: var(--s-5);
+  }
+
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section__head {
+    margin-block-end: var(--s-6);
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: var(--s-8);
+  }
+
+  .page-head {
+    padding-block: var(--s-7) var(--s-6);
+  }
+
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+
+  /* Extra: swap the two columns on wide screens */
+  .split--reverse > :first-child {
+    order: 2;
+  }
+
+  .sidebar-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+
+  /* Extra: wider side column on the end side (cart and checkout summary) */
+  .sidebar-layout--end {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  /* Extra: side column stays in view while the main column scrolls */
+  .sidebar-layout__aside--sticky {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + var(--s-4));
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Text helpers ---------- */
+
+/* Small label above a heading */
+.eyebrow {
+  display: block;
+  color: var(--c-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1.4;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Larger intro paragraph */
+.lead {
+  max-inline-size: 62ch;
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+}
+
+.text-muted { color: var(--c-muted); }
+.text-xs { font-size: var(--fs-xs); }
+.text-sm { font-size: var(--fs-sm); }
+.text-lg { font-size: var(--fs-lg); }
+
+/* Prose: comfortable long text (policies, journal posts, about page) */
+.prose {
+  max-inline-size: 68ch;
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+  line-height: 1.75;
+}
+
+.prose > * + * {
+  margin-block-start: var(--s-4);
+}
+
+.prose :where(h1, h2, h3, h4) {
+  color: var(--c-ink);
+}
+
+.prose > :where(h2) {
+  margin-block-start: var(--s-7);
+  font-size: var(--fs-2xl);
+}
+
+.prose > :where(h3) {
+  margin-block-start: var(--s-6);
+  font-size: var(--fs-xl);
+}
+
+.prose > :where(h4) {
+  margin-block-start: var(--s-5);
+}
+
+.prose > :where(h2, h3, h4) + * {
+  margin-block-start: var(--s-3);
+}
+
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
+.prose :where(strong) {
+  color: var(--c-ink);
+}
+
+.prose :where(a:not([class])) {
+  color: var(--c-primary);
+  text-decoration: underline;
+}
+
+.prose :where(a:not([class])):hover {
+  color: var(--c-primary-hover);
+}
+
+.prose :where(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.prose :where(li) + :where(li) {
+  margin-block-start: var(--s-2);
+}
+
+.prose :where(li) > :where(ul, ol) {
+  margin-block-start: var(--s-2);
+}
+
+.prose :where(li)::marker {
+  color: var(--c-muted);
+}
+
+.prose :where(blockquote) {
+  padding-block: var(--s-2);
+  padding-inline-start: var(--s-5);
+  border-inline-start: 3px solid var(--c-primary);
+  color: var(--c-ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.prose :where(img, video, figure) {
+  border-radius: var(--r-md);
+}
+
+.prose :where(figure) {
+  margin-block: var(--s-6);
+}
+
+.prose :where(figcaption) {
+  margin-block-start: var(--s-2);
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.prose :where(hr) {
+  margin-block: var(--s-6);
+}
+
+.prose :where(table) {
+  inline-size: 100%;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.prose :where(th, td) {
+  padding: var(--s-3);
+  border-block-end: var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose :where(th) {
+  color: var(--c-ink);
+}
+
+/* ---------- Accessibility helpers ---------- */
+
+/* "Skip to content" link: hidden until reached with the Tab key */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--s-2);
+  inset-inline-start: var(--s-2);
+  z-index: calc(var(--z-toast) + 1);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-ink);
+  color: var(--c-bg);
+  font-weight: var(--fw-medium);
+  transform: translateY(-200%);
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Message shown when JavaScript is switched off */
+.noscript {
+  max-inline-size: var(--container-narrow);
+  margin: var(--s-5) auto;
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--c-warning);
+  border-radius: var(--r-md);
+  background: var(--c-warning-soft);
+  color: var(--c-ink);
+  text-align: center;
+}
+
+/* ---------- Right-to-left languages ---------- */
+
+/* Letter spacing breaks joined scripts; give tall scripts more line height */
+[dir="rtl"] :where(h1, h2, h3, h4, .eyebrow) {
+  letter-spacing: normal;
+}
+
+[dir="rtl"] :where(h1, h2, h3, h4) {
+  line-height: 1.4;
+}
+
+[dir="rtl"] body {
+  line-height: 1.8;
+}
+
+/* Arrows and chevrons point the other way (add .icon--flip to any icon) */
+[dir="rtl"] :where(.icon--flip, .icon--arrow-left, .icon--arrow-right, .icon--chevron-left, .icon--chevron-right) {
+  transform: scaleX(-1);
+}
+
+/* ---------- Print ---------- */
+
+/* Paper: black on white, no site chrome, no overlays */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --c-bg: white !important;
+    --c-surface: white !important;
+    --c-surface-2: white !important;
+    --c-ink: black !important;
+    --c-ink-2: black !important;
+    --c-muted: dimgray !important;
+    --c-line: silver !important;
+    --c-primary: black !important;
+    --c-primary-ink: white !important;
+    --shadow-sm: none !important;
+    --shadow-md: none !important;
+    --shadow-lg: none !important;
+    color-scheme: light !important;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+
+  #site-header,
+  #site-footer,
+  .skip-link,
+  .noscript,
+  .drawer,
+  [data-drawer],
+  .modal,
+  .toast,
+  .toasts,
+  .cookie-banner,
+  .back-to-top,
+  .compare-bar,
+  .no-print {
+    display: none !important;
+  }
+
+  .site-main {
+    min-block-size: 0;
+  }
+
+  .section {
+    padding-block: var(--s-5);
+  }
+
+  .container {
+    max-inline-size: none;
+    padding-inline: 0;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+  }
+
+  img, table, figure, blockquote, pre, tr {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

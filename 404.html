@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found</title>
+  <!--
+    If your web host shows this page for missing pages in sub-folders
+    (for example  yourshop.com/old/page ), the styles and links only work when
+    the browser knows where the shop starts. Remove the two dashes on each side
+    of the next line to switch that on - only when the shop sits at the very top
+    of your web address (yourshop.com/, not yourshop.com/shop/):
+
+    <base href="/">
+  -->
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="not-found"></script>
+</head>
+<!--
+  PAGE NOT FOUND (404)
+  Shown when someone follows a link to a page that does not exist.
+  Most web hosts use a file called 404.html by themselves; with others you
+  point to it in the hosting settings (see the README about going live).
+
+  The text is ordinary text. The popular categories and bestsellers below it
+  are added from your products by js/pages/not-found.js.
+-->
+<body data-page="not-found">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div class="not-found">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1>We cannot find that page</h1>
+        <p class="text-muted">The link may be old, or the page may have moved. Nothing is broken on your side. Try a search, or pick up the trail below.</p>
+
+        <!-- A plain form: it opens the shop page with the search word. -->
+        <form class="not-found__form" action="shop.html" method="get" role="search">
+          <label class="u-sr-only" for="not-found-search">Search the shop</label>
+          <div class="input-group">
+            <input class="input" id="not-found-search" type="search" name="q" placeholder="Search for sofas, lamps, rugs..." autocomplete="off" required>
+            <button class="btn btn--primary" type="submit">Search</button>
+          </div>
+        </form>
+
+        <div class="cluster cluster--center">
+          <a class="btn btn--outline" href="index.html">Go to the home page</a>
+          <a class="btn btn--ghost" href="shop.html">Browse all products</a>
+          <a class="btn btn--ghost" href="contact.html">Tell us about a broken link</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Added by js/pages/not-found.js -->
+    <section class="section" data-popular-categories hidden>
+      <div class="container">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 class="section__title">Popular categories</h2>
+          </div>
+        </div>
+        <div class="grid grid--4" data-category-grid></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" data-bestsellers hidden>
+      <div class="container">
+        <div class="section__head">
+          <div class="section__intro">
+            <h2 class="section__title">Bestsellers</h2>
+            <p class="section__text">The pieces our customers choose most often.</p>
+          </div>
+          <a class="section__link" href="shop.html?filter=bestsellers">See all bestsellers</a>
+        </div>
+        <div data-bestseller-grid></div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

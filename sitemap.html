@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site map</title>
+  <meta name="description" content="Every page of the shop in one list.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="sitemap"></script>
+</head>
+<!--
+  SITE MAP
+  A list of every page, for visitors who are looking for something.
+  The list is built by js/pages/sitemap.js: categories and journal articles
+  are added by themselves; the other pages are listed at the top of that file.
+  (This is the page for people. Search engines use a separate file called
+  sitemap.xml - see the README about going live.)
+-->
+<body data-page="sitemap">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <h1 class="page-head__title">Site map</h1>
+        <p class="page-head__text">Every page of <span data-fill="storeName">the shop</span> in one place. Looking for a product? <a href="shop.html">Browse the shop</a> or use the search box at the top.</p>
+      </header>
+
+      <!-- Built by js/pages/sitemap.js -->
+      <div class="sitemap u-mb-7" data-sitemap></div>
+    </div>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

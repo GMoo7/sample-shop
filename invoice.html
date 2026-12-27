@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice</title>
+  <meta name="description" content="A printable invoice for your order.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/invoice.css">
+  <script src="js/boot.js" data-page="invoice"></script>
+</head>
+<!-- data-layout="none": no shop header or footer, the invoice is a clean sheet of paper -->
+<body data-page="invoice" data-layout="none">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <main id="main" class="site-main invoice-page">
+
+    <!-- Buttons above the paper. They are not printed. -->
+    <div class="invoice-bar no-print" data-invoice-bar hidden>
+      <a class="btn btn--outline btn--sm" href="account.html#orders" data-invoice-back>
+        <span data-icon="arrow-left" data-icon-size="18"></span><span data-i18n>Back to order</span>
+      </a>
+      <button type="button" class="btn btn--primary btn--sm" data-invoice-print>
+        <span data-icon="printer" data-icon-size="18"></span><span data-i18n>Print</span>
+      </button>
+    </div>
+
+    <!-- Filled in by js/pages/invoice.js from invoice.html?id=ORDER-NUMBER -->
+    <div data-invoice></div>
+
+  </main>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

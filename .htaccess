@@ -1,0 +1,67 @@
+# ==========================================================================
+#  .htaccess  -  settings for web hosts that run "Apache" (most shared hosting).
+#
+#  Upload this file together with the shop. If your host does not use Apache
+#  (Netlify, Vercel, GitHub Pages, Cloudflare Pages ...) the file is simply
+#  ignored and you can delete it. Those hosts show 404.html by themselves.
+#
+#  Lines that start with # are notes. To switch a setting off, put a # in
+#  front of it. To switch one on, remove the #.
+# ==========================================================================
+
+# ---- 1. Show our own "page not found" page -------------------------------
+# If the shop is in a sub-folder (www.example.com/shop/), write /shop/404.html
+ErrorDocument 404 /404.html
+
+# ---- 2. Do not show the list of files when a folder has no index.html -----
+Options -Indexes
+
+# ---- 3. Always use https (switch on once your host has given you https) ---
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ---- 4. How long browsers may keep files before asking again -------------
+# Pictures and fonts rarely change: keep them a month.
+# Pages, styles, scripts and data change when you edit the shop: always ask
+# the server first, so your changes show up at once.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 0 seconds"
+  ExpiresByType image/svg+xml             "access plus 1 month"
+  ExpiresByType image/png                 "access plus 1 month"
+  ExpiresByType image/jpeg                "access plus 1 month"
+  ExpiresByType image/webp                "access plus 1 month"
+  ExpiresByType image/avif                "access plus 1 month"
+  ExpiresByType image/x-icon              "access plus 1 month"
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType font/woff                 "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json|xml|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # A little extra safety
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- 5. Send text files compressed (faster on slow connections) ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ---- 6. The right file type for the manifest ------------------------------
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---- 7. Keep helper folders away from visitors ----------------------------
+# The docs and tools are for you, not for customers. You can also simply not
+# upload the folders docs/ and tools/.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(docs|tools)/ - [F,L]
+</IfModule>

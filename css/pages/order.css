@@ -1,0 +1,183 @@
+/* ==========================================================================
+   ORDER PAGE  (order.html)  -  one order in full: items, progress, delivery,
+   payment, totals and the things you can do with it.
+   Colours and sizes come from css/tokens.css. Safe to change: spacing, sizes.
+   ========================================================================== */
+
+.order {
+  padding-block-end: var(--s-8);
+}
+
+/* ---------- Heading: number, date and status ---------- */
+
+.order-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  padding-block: var(--s-2) var(--s-5);
+}
+
+.order-head__title {
+  margin-block-start: var(--s-1);
+  font-size: var(--fs-2xl);
+  overflow-wrap: anywhere;
+}
+
+.order-head__title:focus {
+  outline: none;
+}
+
+.order-head__meta {
+  margin-block-start: var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.order-head__status .badge {
+  padding: .35em 1em;
+  font-size: var(--fs-sm);
+}
+
+.order__alerts {
+  display: grid;
+  gap: var(--s-3);
+  margin-block-end: var(--s-5);
+}
+
+.order__alerts:empty {
+  display: none;
+}
+
+/* ---------- Columns ---------- */
+
+.order__main,
+.order__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.order-card-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+}
+
+/* ---------- Items ---------- */
+
+/* The rows use the shop's cart-line look; the card already has the padding */
+.order-items {
+  padding-block: var(--s-1);
+  padding-inline: var(--s-5);
+}
+
+.order-items__sku {
+  margin-block-start: 2px;
+  color: var(--c-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Delivery, billing, payment ---------- */
+
+.order-address {
+  color: var(--c-ink-2);
+  font-style: normal;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.order-address__name {
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+
+.order-sub {
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .order-sub {
+  letter-spacing: normal;
+}
+
+.order-method {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.order-method > .icon {
+  flex: none;
+  margin-block-start: .15em;
+  color: var(--c-primary);
+}
+
+.order-method__name {
+  display: block;
+  font-weight: var(--fw-medium);
+  line-height: 1.4;
+}
+
+.order-method__text {
+  display: block;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+}
+
+.order .kv dd {
+  overflow-wrap: anywhere;
+}
+
+.order-note {
+  color: var(--c-ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Totals and actions ---------- */
+
+.order-summary__paid {
+  margin-block-start: var(--s-3);
+}
+
+.order-actions {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.order-actions__more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.order-actions__more > .btn {
+  padding-inline: var(--s-2);
+  white-space: normal;
+}
+
+.order-actions__cancel {
+  margin-block-start: var(--s-2);
+  padding-block-start: var(--s-3);
+  border-block-start: var(--border);
+}
+
+.order-actions__hint {
+  margin-block-start: var(--s-2);
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .order-head__title {
+    font-size: var(--fs-3xl);
+  }
+}

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   DESIGN TOKENS  -  every colour, size and shadow in the shop comes from here.
+   Colours are normally set by the theme preset (config/themes.js); the values
+   below are the default "terracotta" theme so pages look right before JS runs.
+   ========================================================================== */
+:root {
+  /* colour */
+  --c-bg: #faf7f2;
+  --c-surface: #ffffff;
+  --c-surface-2: #f3eee6;
+  --c-ink: #1f1b16;
+  --c-ink-2: #5c544a;
+  --c-muted: #6f665a;
+  --c-line: #e6dfd3;
+  --c-primary: #b4532a;
+  --c-primary-ink: #ffffff;
+  --c-primary-hover: #96421f;
+  --c-primary-soft: #f6e6dd;
+  --c-accent: #2f4a3c;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #e3ece6;
+
+  /* status colours (same in every theme) */
+  --c-success: #27704a;  --c-success-soft: #e1f1e7;
+  --c-warning: #8f590a;  --c-warning-soft: #fbefd6;
+  --c-danger:  #b83a3a;  --c-danger-soft:  #f9e1e1;
+  --c-info:    #2f6690;  --c-info-soft:    #e0edf6;
+  --c-star: #d99a00;
+  --c-sale: #b83a3a;
+  --c-overlay: rgba(20, 16, 12, .55);
+  --c-focus: var(--c-primary);
+
+  /* type */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --fs-3xl: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem);
+  --fs-4xl: clamp(2.4rem, 1.6rem + 3.6vw, 4.2rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.6;
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold: 650;
+
+  /* space scale */
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  /* shape */
+  --radius: 10px;                               /* set by the theme */
+  --r-sm: calc(var(--radius) * .5);
+  --r-md: var(--radius);
+  --r-lg: calc(var(--radius) * 1.8);
+  --r-pill: 999px;
+  --border: 1px solid var(--c-line);
+
+  /* depth */
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, .06);
+  --shadow-md: 0 4px 14px rgba(31, 27, 22, .08), 0 1px 3px rgba(31, 27, 22, .05);
+  --shadow-lg: 0 18px 48px rgba(31, 27, 22, .16);
+
+  /* layout */
+  --container: 1240px;
+  --container-narrow: 760px;
+  --gutter: clamp(1rem, .5rem + 2vw, 2rem);
+  --header-h: 68px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: .15s;
+  --t-med: .28s;
+
+  /* layers */
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  color-scheme: light;
+}
+
+/* Dark mode (set by js/lib/theme.js on <html data-theme="dark">) */
+[data-theme="dark"] {
+  --c-bg: #17140f;
+  --c-surface: #211d17;
+  --c-surface-2: #2b261e;
+  --c-ink: #f3ede3;
+  --c-ink-2: #c9bfb0;
+  --c-muted: #978c7c;
+  --c-line: #3a3329;
+  --c-primary: #e07a4d;
+  --c-primary-ink: #1a0f08;
+  --c-primary-hover: #ec8f66;
+  --c-primary-soft: #3a241a;
+  --c-accent: #8fb8a1;
+  --c-accent-ink: #0f1a14;
+  --c-accent-soft: #22302a;
+
+  --c-success: #6cc08f;  --c-success-soft: #173224;
+  --c-warning: #e3b25a;  --c-warning-soft: #3a2c10;
+  --c-danger:  #ee8080;  --c-danger-soft:  #3d1c1c;
+  --c-info:    #7fb6de;  --c-info-soft:    #172b3a;
+  --c-star: #f0b93a;
+  --c-sale: #ee8080;
+  --c-overlay: rgba(0, 0, 0, .65);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, .6);
+
+  color-scheme: dark;
+}
+
+/* Page stays hidden for a moment while the scripts load (js/boot.js). */
+html.shop-loading body { opacity: 0; }
+body { transition: opacity .18s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0s; --t-med: 0s; }
+  * { animation-duration: .001s !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
+}

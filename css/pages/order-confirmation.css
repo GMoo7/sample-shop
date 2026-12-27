@@ -1,0 +1,196 @@
+/* ==========================================================================
+   ORDER CONFIRMATION PAGE  -  layout that only order-confirmation.html needs.
+   Cards, the timeline, the totals box, badges and buttons are shared
+   components (css/components.css, css/commerce.css). Colours and sizes come
+   from css/tokens.css, so a theme change is picked up here too.
+   ========================================================================== */
+
+.oc-progress {
+  padding-block-start: var(--s-6);
+}
+
+.oc-progress__steps {
+  max-inline-size: 560px;
+}
+
+.oc-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  min-block-size: 40vh;
+  padding-block: var(--s-6) var(--s-7);
+}
+
+/* ---------- Thank-you header ---------- */
+
+.oc-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.oc-hero__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 50%;
+  background: var(--c-success);
+  color: var(--c-surface);
+}
+
+.oc-hero__title {
+  font-size: var(--fs-3xl);
+}
+
+.oc-hero__title:focus {
+  outline: none;
+}
+
+.oc-hero__text {
+  max-inline-size: 62ch;
+  color: var(--c-ink-2);
+  font-size: var(--fs-lg);
+}
+
+.oc-hero__number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: var(--border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink-2);
+}
+
+.oc-hero__number > strong {
+  color: var(--c-ink);
+  font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+
+.oc-hero__hint {
+  max-inline-size: 62ch;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.oc-hero__actions {
+  margin-block-start: var(--s-2);
+}
+
+/* ---------- Boxes ---------- */
+
+.oc-main,
+.oc-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.oc-items {
+  padding-inline: var(--s-4);
+}
+
+.oc-address {
+  color: var(--c-ink-2);
+  font-style: normal;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.oc-address > strong {
+  color: var(--c-ink);
+}
+
+.oc-kv dt,
+.oc-kv dd {
+  padding-block: var(--s-2);
+}
+
+.oc-break {
+  overflow-wrap: anywhere;
+}
+
+.oc-muted {
+  color: var(--c-muted);
+}
+
+.oc-pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.oc-pay > svg {
+  flex: none;
+  color: var(--c-muted);
+}
+
+.oc-notes {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.oc-notify .card__body > p,
+.oc-account p {
+  max-inline-size: 62ch;
+  color: var(--c-ink-2);
+}
+
+.oc-account .cluster {
+  margin-block-start: var(--s-2);
+}
+
+.oc-missing__actions {
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .oc-items {
+    padding-inline: var(--s-5);
+  }
+}
+
+/* Narrow desktop: the items column is slim beside the totals, so the amount moves under the name */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .oc-items .cart-line {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "media info total"
+      "media qty qty";
+  }
+}
+
+/* Printing: only the order itself */
+@media print {
+  .oc-progress,
+  .oc-hero__actions,
+  .oc-notify,
+  .oc-account {
+    display: none;
+  }
+}
+
+/* Room between a box title and the list of steps under it */
+.oc-card .card__title + .timeline {
+  margin-block-start: var(--s-4);
+}
+
+/* Small heading inside a box (billing address) */
+.oc-subtitle {
+  margin-block-start: var(--s-4);
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}

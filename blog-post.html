@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal</title>
+  <meta name="description" content="An article from our journal.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <link rel="stylesheet" href="css/pages/blog.css">
+  <script src="js/boot.js" data-page="blog-post"></script>
+</head>
+<!--
+  ONE JOURNAL ARTICLE   (opened as blog-post.html?slug=the-article-name)
+  The article text is NOT typed here. It lives in data/content.js (the "posts"
+  list). This file is only the frame: the order of the parts and the headings
+  "Shop the story" and "Keep reading", which you can reword below.
+-->
+<body data-page="blog-post">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container container--narrow" data-breadcrumbs></div>
+
+    <!-- The article (filled in by js/pages/blog-post.js) -->
+    <article data-post hidden>
+      <div class="container container--narrow">
+        <header class="post-head">
+          <div class="cluster" data-post-tags></div>
+          <h1 class="post-head__title" data-post-title></h1>
+          <p class="lead" data-post-excerpt></p>
+          <div class="post-meta" data-post-meta></div>
+        </header>
+      </div>
+
+      <div class="container post-hero-wrap">
+        <div class="media post-hero"><img data-post-image alt="" width="800" height="500"></div>
+      </div>
+
+      <div class="container container--narrow">
+        <div class="prose post-body" data-post-body></div>
+
+        <div class="post-share">
+          <span class="post-share__label">Share this article</span>
+          <ul class="post-share__list" data-post-share></ul>
+        </div>
+
+        <div class="author-box" data-post-author></div>
+
+        <nav class="post-nav" aria-label="More articles" data-post-nav></nav>
+      </div>
+    </article>
+
+    <!-- Products that go with the article -->
+    <section class="section section--tint" aria-labelledby="story-products-title" data-post-products-section hidden>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">From the shop</span>
+            <h2 class="section__title" id="story-products-title">Shop the story</h2>
+            <p class="section__text">Pieces that go with what you have just read.</p>
+          </div>
+          <a class="link" href="shop.html">See everything</a>
+        </div>
+        <div data-post-products></div>
+      </div>
+    </section>
+
+    <!-- More articles -->
+    <section class="section" aria-labelledby="related-title" data-post-related-section hidden>
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title" id="related-title">Keep reading</h2>
+          </div>
+          <a class="link" href="blog.html">All articles</a>
+        </div>
+        <div class="grid grid--3" data-post-related></div>
+      </div>
+    </section>
+
+    <!-- Shown when the address does not match any article -->
+    <div class="container" data-post-missing hidden>
+      <div class="empty-state">
+        <span class="empty-state__icon" data-post-missing-icon></span>
+        <h1 class="empty-state__title">We could not find that article</h1>
+        <p class="empty-state__text">It may have been moved or renamed. The journal has plenty more to read.</p>
+        <a class="btn btn--primary" href="blog.html">Go to the journal</a>
+      </div>
+      <div class="grid grid--3 u-mt-5" data-post-latest></div>
+    </div>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

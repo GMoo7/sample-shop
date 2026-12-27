@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions and answers</title>
+  <meta name="description" content="Answers to common questions about orders, delivery, returns, payment and your account.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="faq"></script>
+</head>
+<!--
+  FAQ PAGE
+  The questions and answers are NOT typed here. They live in data/content.js
+  (the "faqs" list): edit, add or remove them there and this page follows.
+  Prices and delivery times inside the answers come from config/store.config.js.
+  Here you can change the heading, the intro line and the "Still need help?" box.
+-->
+<body data-page="faq">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container container--narrow">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <h1 class="page-head__title">Questions and answers</h1>
+        <p class="page-head__text">The things we are asked most often. Type a word or two to find your answer, or browse by topic.</p>
+        <form class="u-mt-5" role="search" data-faq-search>
+          <label class="u-sr-only" for="faq-search">Search the questions</label>
+          <span class="search-box" data-icon="search">
+            <input class="input input--lg" id="faq-search" type="search" name="q" autocomplete="off" placeholder="For example: delivery, refund, password" data-i18n-attr="placeholder">
+          </span>
+        </form>
+        <p class="faq-count u-mt-3" role="status" data-faq-count></p>
+      </header>
+
+      <nav aria-label="Topics">
+        <ul class="jump-links" data-faq-topics></ul>
+      </nav>
+
+      <!-- Filled in by js/pages/faq.js from data/content.js -->
+      <div class="u-mt-6" data-faq-list></div>
+
+      <!-- Shown when a search finds nothing -->
+      <div class="empty-state" data-faq-empty hidden>
+        <span class="empty-state__icon" data-icon="search"></span>
+        <h2 class="empty-state__title">No answer found for that</h2>
+        <p class="empty-state__text">Try a shorter or different word. Or ask us directly: we are happy to help.</p>
+        <div class="empty-state__actions cluster">
+          <button class="btn btn--outline" type="button" data-faq-clear>Show all questions</button>
+          <a class="btn btn--primary" href="contact.html">Ask us</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <div class="banner banner--accent">
+          <div>
+            <h2>Still need help?</h2>
+            <p>Write to us or call <a class="link" data-fill-href="phone" data-fill="phone" href="contact.html">our team</a> (<span data-fill="hours">see our opening hours</span>). A real person answers, usually within one working day.</p>
+          </div>
+          <a class="btn btn--secondary" href="contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

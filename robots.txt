@@ -1,0 +1,36 @@
+# robots.txt - tells search engines which pages they should not list.
+# It is a polite request, not a lock: it does not protect anything.
+#
+# BEFORE GOING LIVE: change the web address in the last line ("Sitemap:")
+# from www.example.com to your real address. It must be the same address as
+# seo.siteUrl in config/store.config.js.
+
+User-agent: *
+
+# Private or pointless for search engines
+Disallow: /admin/
+Disallow: /emails/
+Disallow: /docs/
+Disallow: /tools/
+
+# Pages that are personal to each visitor
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /order-confirmation.html
+Disallow: /order.html
+Disallow: /invoice.html
+Disallow: /track-order.html
+Disallow: /account.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot-password.html
+Disallow: /wishlist.html
+Disallow: /compare.html
+
+# Helper pages
+Disallow: /styleguide.html
+Disallow: /maintenance.html
+
+# The list of pages (made with: node tools/make-sitemap.mjs)
+# Placeholder address: replace www.example.com with your own domain.
+Sitemap: https://www.example.com/sitemap.xml

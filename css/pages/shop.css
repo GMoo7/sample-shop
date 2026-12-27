@@ -1,0 +1,474 @@
+/* ==========================================================================
+   SHOP PAGE  -  layout that only shop.html uses: the filter column, the
+   toolbar above the products, the filter chips, the list view and the
+   empty result. Product cards, buttons, chips and page numbers come from
+   the shared files in css/.
+   Safe to change: spacing, sizes and how many columns the product grid has.
+   Colours come from css/tokens.css and the theme - change them there.
+   ========================================================================== */
+
+.shop {
+  padding-block-end: var(--s-8);
+}
+
+/* ---------- Page heading ---------- */
+
+.shop-head {
+  padding-block-start: var(--s-2);
+}
+
+.shop-head__count {
+  margin-block-start: var(--s-3);
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Filter column ---------- */
+
+/* Phones and tablets: the filters live in the slide-in panel instead */
+.shop-side {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .shop-side {
+    display: block;
+  }
+}
+
+.filter-group {
+  border-block-end: var(--border);
+}
+
+.filter-group:first-child {
+  border-block-start: var(--border);
+}
+
+/* The heading of a group: click to fold it away */
+.filter-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-block-size: 52px;
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-group__head::-webkit-details-marker {
+  display: none;
+}
+
+.filter-group__head:hover {
+  color: var(--c-primary);
+}
+
+/* The little arrow. Same shape in both text directions, so plain right/bottom borders. */
+.filter-group__head::after {
+  content: "";
+  flex: none;
+  inline-size: .5em;
+  block-size: .5em;
+  margin-inline: var(--s-1);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--t-med) var(--ease);
+}
+
+.filter-group[open] > .filter-group__head::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.filter-group__body {
+  padding-block-end: var(--s-4);
+}
+
+/* Small grey number beside each choice */
+.filter-count {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rows you click (categories, price steps) */
+.filter-list {
+  display: grid;
+  gap: 2px;
+  margin-inline: calc(var(--s-3) * -1);
+}
+
+.filter-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  inline-size: 100%;
+  min-block-size: 38px;
+  padding: var(--s-1) var(--s-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-ink-2);
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  text-align: start;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.filter-link:hover {
+  background: var(--c-surface-2);
+  color: var(--c-ink);
+}
+
+.filter-link[aria-current],
+.filter-link[aria-pressed="true"] {
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+  font-weight: var(--fw-medium);
+}
+
+.filter-link.is-empty {
+  color: var(--c-muted);
+}
+
+/* Rows you tick (brands, rating, availability) */
+.filter-checks {
+  display: grid;
+  gap: 2px;
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  inline-size: 100%;
+  min-block-size: 38px;
+}
+
+.filter-check input {
+  margin-block-start: 0;
+}
+
+.filter-check__text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-inline-size: 0;
+}
+
+.filter-check.is-empty {
+  color: var(--c-muted);
+  cursor: not-allowed;
+}
+
+/* Price: two boxes and a button */
+.filter-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s-2);
+  margin-block-end: var(--s-3);
+}
+
+.filter-price__field {
+  gap: var(--s-1);
+}
+
+.filter-price__field > label {
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-normal);
+}
+
+/* Colour dots */
+.filter-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding: 4px;
+}
+
+.filter-swatch {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.filter-swatch:disabled {
+  opacity: .25;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* The same filters inside the slide-in panel (phones) */
+.shop-drawer .drawer__body {
+  padding-block-start: 0;
+}
+
+.shop-drawer .filter-group:first-child {
+  border-block-start: 0;
+}
+
+.shop-drawer__actions {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+/* ---------- Toolbar: filter button, sort, per page, grid / list ---------- */
+
+/* Phones and tablets, two rows:
+   [Filter] [Sort ..........] [grid|list]
+   [Showing 1-12 of 40 ....] [12 per page]
+   The row gap is halved because the invisible "new row" marker below counts as a row. */
+.shop-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--s-3) / 2) var(--s-3);
+  margin-block-end: var(--s-4);
+}
+
+/* Starts the second row */
+.shop-toolbar::after {
+  content: "";
+  order: 4;
+  flex-basis: 100%;
+  block-size: 0;
+}
+
+.shop-toolbar__filter {
+  order: 1;
+  flex: none;
+  padding-inline: var(--s-3);
+}
+
+.shop-toolbar__badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 6px;
+  border-radius: var(--r-pill);
+  background: var(--c-primary);
+  color: var(--c-primary-ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+.shop-toolbar__sort {
+  order: 2;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.shop-toolbar__view {
+  order: 3;
+  flex: none;
+}
+
+.shop-toolbar__status {
+  order: 5;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-toolbar__per {
+  order: 6;
+  flex: none;
+}
+
+/* Beside the filter column: one row, the three controls pushed to the end.
+   When the row is too narrow the controls drop to a second row by themselves. */
+@media (min-width: 900px) {
+  .shop-toolbar {
+    gap: var(--s-3);
+    padding-block-end: var(--s-4);
+    border-block-end: var(--border);
+  }
+
+  .shop-toolbar::after,
+  .shop-toolbar__filter {
+    display: none;
+  }
+
+  .shop-toolbar__status { order: 1; flex: 1 1 12rem; }
+  .shop-toolbar__sort { order: 2; flex: none; margin-inline-start: auto; }
+  .shop-toolbar__per { order: 3; }
+  .shop-toolbar__view { order: 4; }
+}
+
+/* ---------- Filters in use (chips) ---------- */
+
+.shop-chips {
+  margin-block-end: var(--s-4);
+}
+
+.shop-chips__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.shop-chips__clear {
+  min-block-size: 32px;
+  margin-inline-start: var(--s-2);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Results ---------- */
+
+/* The list gets the keyboard focus after a page change: no ring around the whole grid */
+.shop-results:focus {
+  outline: none;
+}
+
+/* Next to the filter column there is less room: two cards per row until the screen is wider */
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  .shop-results .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The short description is only shown in the list view */
+.product-card__short {
+  display: none;
+}
+
+/* English text in a right-to-left shop reads in its own order (dir="auto") but stays on the right. */
+[dir="rtl"] .product-card__short {
+  text-align: right;
+}
+
+/* ---------- List view: picture on the side, more text ---------- */
+
+.shop-results--list .product-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.shop-results--list .product-card {
+  flex-direction: row;
+  gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-block-end: var(--border);
+}
+
+.shop-results--list .product-card:first-child {
+  padding-block-start: 0;
+}
+
+.shop-results--list .product-card__media {
+  flex: none;
+  align-self: flex-start;
+  inline-size: 120px;
+}
+
+/* Small picture: badges get the full width, the heart moves to the bottom corner */
+.shop-results--list .product-card__badges {
+  max-inline-size: calc(100% - var(--s-2) * 2);
+}
+
+.shop-results--list .product-card__wish {
+  inset-block: auto var(--s-1);
+  inset-inline-end: var(--s-1);
+}
+
+.shop-results--list .product-card__actions {
+  display: none;
+}
+
+.shop-results--list .product-card__body {
+  min-inline-size: 0;
+  padding-block-start: 0;
+}
+
+.shop-results--list .product-card__short {
+  display: block;
+  max-inline-size: 60ch;
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.shop-results--list .product-card__cta {
+  display: inline-flex;
+  inline-size: auto;
+}
+
+@media (min-width: 640px) {
+  .shop-results--list .product-card {
+    gap: var(--s-5);
+    padding-block: var(--s-5);
+  }
+
+  .shop-results--list .product-card__media {
+    inline-size: 200px;
+  }
+
+  .shop-results--list .product-card__badges {
+    max-inline-size: calc(100% - 60px);
+  }
+
+  .shop-results--list .product-card__wish {
+    inset-block: var(--s-2) auto;
+    inset-inline-end: var(--s-2);
+  }
+
+  .shop-results--list .product-card__actions {
+    display: flex;
+  }
+
+  .shop-results--list .product-card__name {
+    font-size: var(--fs-xl);
+  }
+
+  .shop-results--list .product-card__short {
+    margin-block: var(--s-1);
+    font-size: var(--fs-md);
+  }
+
+  .shop-results--list .product-card__cta {
+    min-inline-size: 12rem;
+  }
+}
+
+/* ---------- Nothing found ---------- */
+
+.shop-empty {
+  max-inline-size: 56ch;
+}
+
+.shop-empty__actions {
+  justify-content: center;
+}
+
+.shop-empty__popular {
+  margin-block-start: var(--s-5);
+}
+
+.shop-empty__label {
+  margin-block-end: var(--s-3);
+  color: var(--c-muted);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.shop-empty__terms {
+  justify-content: center;
+  gap: var(--s-2);
+}

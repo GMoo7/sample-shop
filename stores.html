@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our stores</title>
+  <meta name="description" content="Find a store near you: addresses, phone numbers and opening hours.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <script src="js/boot.js" data-page="stores"></script>
+</head>
+<!--
+  STORE LOCATOR
+  The stores are NOT typed here. They live in data/content.js (the "stores"
+  list): name, address, phone, hours and where the pin sits on the map
+  (mapX and mapY, 0 to 100 from the left and from the top).
+
+  The map is a simple drawing (the <svg> block below), not a real map. To use
+  your own picture instead, replace the whole <svg class="map-art"> ... </svg>
+  block with   <img class="map-art" src="assets/my-map.png" alt="">
+  and adjust mapX / mapY of each store until the pins sit in the right place.
+-->
+<body data-page="stores">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <h1 class="page-head__title">Our stores</h1>
+        <p class="page-head__text">Come and see the furniture in person, try every chair and take fabric samples home. Choose a store in the list or a pin on the map.</p>
+      </header>
+
+      <div class="alert alert--info u-mb-5" data-pickup-note>
+        <strong class="alert__title">Order online, collect in store</strong>
+        <p>Choose "Store pickup" at checkout. It is free, and your order will be <span data-fill="pickupEta">ready soon</span>. We email you as soon as you can collect it.</p>
+      </div>
+
+      <div class="stores-layout">
+        <div class="stores-layout__map">
+          <div class="map-panel" data-map>
+            <div class="map-panel__canvas">
+            <svg class="map-art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <rect class="map-art__land" width="800" height="600"/>
+              <path class="map-art__water" d="M0 0h96c30 70-18 130 10 205s-22 150 6 225 4 120 22 170H0z"/>
+              <path class="map-art__park" d="M560 400c40-22 110-14 132 22s-6 86-58 94-96-14-104-50 2-52 30-66z"/>
+              <path class="map-art__park" d="M210 70c36-18 92-8 104 24s-20 62-62 66-70-14-74-42 10-38 32-48z"/>
+              <path class="map-art__river" stroke-width="26" d="M800 70C690 110 600 170 560 260S450 400 400 470s-80 90-110 130"/>
+              <g class="map-art__block">
+                <rect x="330" y="150" width="64" height="40" rx="6"/><rect x="330" y="198" width="40" height="34" rx="6"/>
+                <rect x="500" y="130" width="46" height="52" rx="6"/><rect x="170" y="200" width="70" height="36" rx="6"/>
+                <rect x="190" y="360" width="60" height="44" rx="6"/><rect x="262" y="372" width="44" height="50" rx="6"/>
+                <rect x="490" y="296" width="54" height="40" rx="6"/><rect x="680" y="250" width="70" height="46" rx="6"/>
+                <rect x="520" y="540" width="80" height="38" rx="6"/><rect x="690" y="440" width="60" height="40" rx="6"/>
+              </g>
+              <g class="map-art__road" stroke-width="6">
+                <path d="M300 0c10 120-20 200-8 262"/><path d="M640 196c10 84-10 144 12 206"/>
+                <path d="M150 470c130 30 230 90 270 130"/><path d="M560 0c10 80 40 150 80 196"/>
+                <path d="M118 150c102 20 182 10 352-30"/><path d="M462 520c118-20 238 0 338-20"/>
+              </g>
+              <g class="map-art__road" stroke-width="12">
+                <path d="M100 262c160-22 330-12 700-66"/><path d="M470 0c16 180-30 380-8 600"/>
+                <path d="M112 340c178-4 318 112 688 64"/>
+              </g>
+            </svg>
+            <!-- Pins and the caption are added by js/pages/stores.js -->
+            <div data-map-pins></div>
+            </div>
+            <p class="map-panel__caption" role="status" data-map-caption></p>
+          </div>
+          <p class="text-muted text-sm u-mt-3">The map is a simple drawing to show roughly where each store is. Use "Get directions" for the exact route.</p>
+        </div>
+
+        <ul class="store-list" data-store-list aria-label="Stores"></ul>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="banner banner--accent">
+          <div>
+            <h2>Coming a long way?</h2>
+            <p>Tell us what you would like to see and we will make sure it is on the floor, with fabric samples ready, when you arrive.</p>
+          </div>
+          <a class="btn btn--secondary" href="contact.html">Tell us you are coming</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

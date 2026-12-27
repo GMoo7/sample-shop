@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email templates</title>
+  <meta name="description" content="Preview and copy the ready-made email templates that come with this shop starter.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/shop.css">
+  <!--
+    EMAIL GALLERY  -  a helper page for the shop owner, not a page for customers.
+    It shows every email template in this folder, lets you look at it at desktop and phone
+    width, fills in sample values, and copies the HTML so you can paste it into your email service.
+    It does not use the shop's scripts, so it also works when you open it by double-click.
+    Safe to change: the sample values in SAMPLE and the list in TEMPLATES (both near the bottom).
+  -->
+  <script>
+    // Same light/dark choice as the shop (set before the first paint).
+    (function () {
+      try {
+        var mode = localStorage.getItem('shop-theme-mode') || 'auto';
+        var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) { /* storage blocked: stay light */ }
+    })();
+  </script>
+  <style>
+    /* Page-only styles. Colours and sizes come from css/tokens.css. */
+    .eg-top { border-block-end: var(--border); background: var(--c-surface); }
+    .eg-top__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-3); }
+    .eg-top__title { font-family: var(--font-display); font-size: var(--fs-xl); line-height: var(--lh-tight); }
+    .eg-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s-5); }
+    .eg-list { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; list-style: none; }
+    .eg-item { display: block; min-block-size: 44px; padding: var(--s-2) var(--s-3); border: var(--border); border-radius: var(--r-md); background: var(--c-surface); color: var(--c-ink); text-align: start; cursor: pointer; transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+    .eg-item:hover { border-color: var(--c-ink-2); }
+    .eg-item[aria-current="true"] { border-color: var(--c-primary); background: var(--c-primary-soft); }
+    .eg-item__name { display: block; font-weight: var(--fw-medium); }
+    .eg-item__desc { display: none; margin-block-start: var(--s-1); color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 1.4; }
+    .eg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+    .eg-stage { padding: var(--s-2); overflow-x: auto; border: var(--border); border-radius: var(--r-md); background: var(--c-surface-2); }
+    .eg-frame { display: block; inline-size: 100%; max-inline-size: 680px; block-size: 720px; margin-inline: auto; border: var(--border); border-radius: var(--r-sm); background: var(--c-surface); }
+    .eg-frame[data-width="phone"] { max-inline-size: 360px; }
+    .eg-steps { padding-inline-start: 1.4em; }
+    .eg-steps > li + li { margin-block-start: var(--s-2); }
+    .eg-code { white-space: nowrap; }
+    @media (min-width: 640px) {
+      .eg-stage { padding: var(--s-4); }
+    }
+    @media (min-width: 900px) {
+      .eg-layout { grid-template-columns: 270px minmax(0, 1fr); gap: var(--s-6); }
+      .eg-list { position: sticky; inset-block-start: var(--s-4); flex-direction: column; flex-wrap: nowrap; max-block-size: calc(100vh - var(--s-6)); overflow-y: auto; }
+      .eg-item { inline-size: 100%; padding: var(--s-3); }
+      .eg-item__desc { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="eg-top">
+    <div class="container eg-top__inner">
+      <span class="eg-top__title">Email templates</span>
+      <nav class="cluster" aria-label="Helper links">
+        <a class="link" href="README.md">Read the guide</a>
+        <a class="link" href="../styleguide.html">Style guide</a>
+        <a class="link" href="../index.html">Back to the shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="container">
+
+      <div class="page-head">
+        <h1 class="page-head__title">Ready-made emails</h1>
+        <p class="page-head__text">Ten emails every shop needs, written in the kind of HTML that mail apps understand. Pick one, check how it looks, then copy it into your email service.</p>
+      </div>
+
+      <div class="alert alert--info u-mb-5">
+        <p class="alert__title">The shop does not send email by itself</p>
+        <p>These are templates. An email service (or your own server) sends them and swaps the words in <code>{{curly_braces}}</code> for the real order, customer and shop details. See the three steps at the bottom of this page.</p>
+      </div>
+
+      <div class="eg-layout">
+
+        <nav aria-label="Templates">
+          <ul class="eg-list" id="eg-list"></ul>
+        </nav>
+
+        <section class="stack" aria-labelledby="eg-name">
+          <div>
+            <h2 id="eg-name">Order confirmation</h2>
+            <p class="text-muted u-mt-1" id="eg-desc"></p>
+          </div>
+
+          <div class="eg-bar">
+            <div class="btn-group btn-group--joined" role="group" aria-label="Preview width">
+              <button type="button" class="btn btn--sm" data-eg-width="desktop" aria-pressed="true">Desktop</button>
+              <button type="button" class="btn btn--sm" data-eg-width="phone" aria-pressed="false">Phone</button>
+            </div>
+            <label class="switch"><input type="checkbox" id="eg-sample" checked> Fill in sample values</label>
+            <div class="cluster">
+              <button type="button" class="btn btn--primary btn--sm" id="eg-copy">Copy HTML</button>
+              <a class="btn btn--outline btn--sm" id="eg-open" href="order-confirmation.html" target="_blank" rel="noopener">Open in new tab</a>
+            </div>
+          </div>
+
+          <p class="text-sm" id="eg-status" role="status" aria-live="polite"></p>
+          <div class="alert alert--warning" id="eg-blocked" hidden>
+            <p class="alert__title">Preview only</p>
+            <p>You opened this page straight from a folder, and the browser does not let it read the template file. The preview below still works. To copy the HTML, open the file named above in a text editor (Notepad, TextEdit), or view this page through a small local web server.</p>
+          </div>
+
+          <div class="eg-stage">
+            <iframe class="eg-frame" id="eg-frame" title="Email preview" data-width="desktop"></iframe>
+          </div>
+
+          <div>
+            <h3 class="text-sm u-bold u-mb-2">Placeholders in this template</h3>
+            <div class="cluster u-gap-2" id="eg-uses"></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="eg-ph-title">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title" id="eg-ph-title">Placeholders</h2>
+            <p class="section__text">Every word in double curly braces is swapped for a real value before the email goes out. The sample column is what the preview above shows.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Placeholder</th><th scope="col">What it is</th><th scope="col">Sample value</th></tr></thead>
+            <tbody id="eg-ph"></tbody>
+          </table>
+        </div>
+        <p class="text-sm text-muted u-mt-3">The product rows sit between <code>&lt;!-- ITEMS START --&gt;</code> and <code>&lt;!-- ITEMS END --&gt;</code>. The two rows there are examples: keep one as the pattern for your email service to repeat, or replace the whole block with <code>{{items}}</code>.</p>
+      </section>
+
+      <section class="section" aria-labelledby="eg-how-title">
+        <h2 class="section__title u-mb-4" id="eg-how-title">How to use a template</h2>
+        <div class="grid grid--3">
+          <div class="card"><div class="card__body">
+            <span class="eyebrow">Step 1</span>
+            <h3 class="card__title">Copy it</h3>
+            <p>Choose a template above and press <strong>Copy HTML</strong>. Paste it into the "custom HTML" or "code" editor of your email service.</p>
+          </div></div>
+          <div class="card"><div class="card__body">
+            <span class="eyebrow">Step 2</span>
+            <h3 class="card__title">Match the placeholders</h3>
+            <p>Each service writes its fields in its own way. Replace <code>{{customer_name}}</code> and the others with the field names your service uses.</p>
+          </div></div>
+          <div class="card"><div class="card__body">
+            <span class="eyebrow">Step 3</span>
+            <h3 class="card__title">Send yourself a test</h3>
+            <p>Send a test to your own address and open it on a phone and a computer before you switch it on for customers.</p>
+          </div></div>
+        </div>
+        <p class="u-mt-5">More detail, including how to change the colours and the logo, is in <a href="README.md">emails/README.md</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <noscript><p class="noscript">This helper page needs JavaScript. You can still open each template file in this folder directly.</p></noscript>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---- Sample values for the preview. Change them to see your own shop. ---- */
+    var SAMPLE = {
+      store_name: 'Nook & Co.',
+      store_url: 'https://www.example.com',
+      store_address: '12 Sample Street, Demo City, DC 10001',
+      support_email: 'hello@example.com',
+      customer_name: 'Sam',
+      order_number: 'NK-10432',
+      order_date: '14 March 2026',
+      order_total: '$362.60',
+      subtotal: '$345.00',
+      discount: '$34.50',
+      shipping: '$9.00',
+      tax: '$24.84',
+      shipping_address: 'Sam Taylor<br>48 Garden Lane<br>Demo City, DC 10001<br>United States',
+      tracking_number: 'TRK 4821 9930 55',
+      tracking_url: 'https://www.example.com/track/TRK4821993055',
+      order_url: 'https://www.example.com/order.html?id=NK-10432',
+      reset_url: 'https://www.example.com/reset-password?token=sample',
+      cart_url: 'https://www.example.com/cart.html',
+      review_url: 'https://www.example.com/product.html?id=oslo-lounge-chair#reviews',
+      product_name: 'Oslo lounge chair',
+      product_url: 'https://www.example.com/product.html?id=oslo-lounge-chair',
+      coupon_code: 'WELCOME10',
+      unsubscribe_url: 'https://www.example.com/unsubscribe',
+      browser_url: 'https://www.example.com/email/view',
+      year: String(new Date().getFullYear())
+    };
+
+    /* ---- What each placeholder means (shown in the table). ---- */
+    var PLACEHOLDERS = [
+      ['store_name', 'Your shop name. It is also the text logo at the top of every email.'],
+      ['store_url', 'The address of your shop\'s home page.'],
+      ['store_address', 'Your postal address. Many countries require it in marketing email.'],
+      ['support_email', 'The address customers should write to for help.'],
+      ['customer_name', 'The customer\'s first name (or full name).'],
+      ['order_number', 'The order number, as the customer sees it in their account.'],
+      ['order_date', 'The day the order was placed, written out.'],
+      ['order_total', 'The final amount paid, with the currency sign.'],
+      ['subtotal', 'The products added up, before discount, delivery and tax.'],
+      ['discount', 'The amount taken off (the template adds the minus sign).'],
+      ['shipping', 'The delivery cost, or the word "Free".'],
+      ['tax', 'The tax amount.'],
+      ['shipping_address', 'The delivery name and address. Use <br> between the lines.'],
+      ['items', 'The list of products, if your service builds it for you (see the note under this table).'],
+      ['tracking_number', 'The courier\'s tracking number.'],
+      ['tracking_url', 'The link to the courier\'s tracking page for this parcel.'],
+      ['order_url', 'The link to this order in the customer\'s account.'],
+      ['reset_url', 'The one-time link to choose a new password.'],
+      ['cart_url', 'The link that reopens the customer\'s saved cart.'],
+      ['review_url', 'The link to the review form for the product.'],
+      ['product_name', 'The name of the product the email is about.'],
+      ['product_url', 'The link to that product\'s page.'],
+      ['coupon_code', 'A discount code to show in the dashed box.'],
+      ['unsubscribe_url', 'The link that removes the person from your mailing list. Required in marketing email.'],
+      ['browser_url', 'The link to an online copy of the email ("View in browser"). Most services provide one.'],
+      ['year', 'The current year, for the copyright line.']
+    ];
+
+    /* ---- The templates in this folder. `uses` lists the placeholders beyond the ones every email has. ---- */
+    var COMMON = ['store_name', 'store_url', 'store_address', 'support_email', 'customer_name', 'browser_url', 'year'];
+    var TEMPLATES = [
+      { file: 'order-confirmation.html', name: 'Order confirmation', desc: 'The receipt, sent straight after an order is placed.',
+        uses: ['order_number', 'order_date', 'order_total', 'order_url', 'items', 'subtotal', 'discount', 'shipping', 'tax', 'shipping_address'] },
+      { file: 'order-shipped.html', name: 'Order shipped', desc: 'Sent when the parcel leaves you, with the tracking link.',
+        uses: ['order_number', 'order_date', 'tracking_number', 'tracking_url', 'items', 'shipping_address'] },
+      { file: 'order-delivered.html', name: 'Order delivered', desc: 'Sent when the parcel arrives. Also asks for a review.',
+        uses: ['order_number', 'items', 'review_url', 'shipping_address'] },
+      { file: 'order-cancelled.html', name: 'Order cancelled', desc: 'Confirms a cancelled order and the refund.',
+        uses: ['order_number', 'order_date', 'order_total', 'items'] },
+      { file: 'welcome.html', name: 'Welcome', desc: 'For new accounts and new subscribers, with a first-order code.',
+        uses: ['coupon_code', 'unsubscribe_url'] },
+      { file: 'password-reset.html', name: 'Password reset', desc: 'The link to choose a new password.',
+        uses: ['reset_url'] },
+      { file: 'abandoned-cart.html', name: 'Abandoned cart', desc: 'A reminder for people who left products in their cart.',
+        uses: ['items', 'subtotal', 'cart_url', 'coupon_code', 'unsubscribe_url'] },
+      { file: 'review-request.html', name: 'Review request', desc: 'Asks for a product review a week or two after delivery.',
+        uses: ['order_number', 'product_name', 'product_url', 'review_url', 'unsubscribe_url'] },
+      { file: 'back-in-stock.html', name: 'Back in stock', desc: 'Tells people a sold-out product has returned.',
+        uses: ['product_name', 'product_url', 'unsubscribe_url'] },
+      { file: 'newsletter.html', name: 'Newsletter', desc: 'A general layout for news, stories and offers.',
+        uses: ['product_name', 'product_url', 'coupon_code', 'unsubscribe_url'] }
+    ];
+
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+    var frame = $('eg-frame'), list = $('eg-list'), status = $('eg-status');
+    var sampleBox = $('eg-sample'), copyBtn = $('eg-copy');
+    var current = TEMPLATES[0];
+    var source = '';            // the template exactly as written (what "Copy HTML" copies)
+
+    /* ---- build the list and the table ---- */
+    list.innerHTML = TEMPLATES.map(function (t, i) {
+      return '<li><button type="button" class="eg-item" data-eg-index="' + i + '">' +
+        '<span class="eg-item__name">' + esc(t.name) + '</span>' +
+        '<span class="eg-item__desc">' + esc(t.desc) + '</span></button></li>';
+    }).join('');
+
+    $('eg-ph').innerHTML = PLACEHOLDERS.map(function (p) {
+      var sample = SAMPLE[p[0]] == null ? '(a block of product rows)' : SAMPLE[p[0]];
+      return '<tr><th scope="row"><code class="eg-code">{{' + p[0] + '}}</code></th><td>' + esc(p[1]) + '</td><td class="text-muted">' + esc(sample) + '</td></tr>';
+    }).join('');
+
+    /* ---- choose a template ---- */
+    function select(t, updateHash) {
+      current = t;
+      source = '';
+      Array.prototype.forEach.call(list.querySelectorAll('.eg-item'), function (b, i) {
+        if (TEMPLATES[i] === t) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      $('eg-name').textContent = t.name;
+      $('eg-desc').textContent = t.desc + ' File: emails/' + t.file;
+      $('eg-open').href = t.file;
+      $('eg-uses').innerHTML = COMMON.concat(t.uses).map(function (n) { return '<code class="tag">{{' + n + '}}</code>'; }).join('');
+      status.textContent = 'Loading...';
+      frame.src = t.file;
+      if (updateHash && window.history && history.replaceState) {
+        try { history.replaceState(null, '', '#' + t.file.replace('.html', '')); } catch (e) { /* not allowed on file pages: fine */ }
+      }
+    }
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.eg-item');
+      if (b) select(TEMPLATES[Number(b.getAttribute('data-eg-index'))], true);
+    });
+
+    /* ---- the preview frame ---- */
+    function frameDoc() {
+      try {
+        var d = frame.contentDocument;
+        return d && d.body && d.documentElement ? d : null;
+      } catch (e) { return null; }
+    }
+
+    function fitHeight() {
+      var d = frameDoc();
+      if (!d) return;
+      frame.style.blockSize = '320px';    // shrink first: a page never measures shorter than its frame
+      frame.style.blockSize = Math.max(320, d.documentElement.scrollHeight + 2) + 'px';
+    }
+
+    function fillSamples(d) {
+      var html = d.body.innerHTML.replace(/\{\{([a-z_]+)\}\}/g, function (m, key) {
+        if (SAMPLE[key] == null) return m;
+        return key === 'shipping_address' ? SAMPLE[key] : esc(SAMPLE[key]);
+      });
+      d.body.innerHTML = html;
+      d.title = d.title.replace(/\{\{([a-z_]+)\}\}/g, function (m, key) { return SAMPLE[key] == null ? m : SAMPLE[key]; });
+    }
+
+    frame.addEventListener('load', function () {
+      var d = frameDoc();
+      var blocked = !d;
+      $('eg-blocked').hidden = !blocked;
+      copyBtn.disabled = blocked;
+      sampleBox.disabled = blocked;
+      if (blocked) { status.textContent = ''; return; }
+
+      // Keep the untouched template for the Copy button, then dress up the preview.
+      source = '<!DOCTYPE html>\n' + d.documentElement.outerHTML + '\n';
+      if (sampleBox.checked) fillSamples(d);
+      // Links in a preview go nowhere.
+      d.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (a) e.preventDefault();
+      });
+      status.textContent = 'Subject line idea: "' + d.title + '"';
+      fitHeight();
+    });
+
+    sampleBox.addEventListener('change', function () { select(current, false); });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-eg-width]'), function (b) {
+      b.addEventListener('click', function () {
+        var w = b.getAttribute('data-eg-width');
+        frame.setAttribute('data-width', w);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-eg-width]'), function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        fitHeight();
+      });
+    });
+
+    var resizeTimer;
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitHeight, 150); });
+
+    /* ---- copy ---- */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return oldCopy(text); });
+      }
+      return Promise.resolve(oldCopy(text));
+    }
+    function oldCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (!source) return;
+      copyText(source).then(function (ok) {
+        var label = copyBtn.textContent;
+        copyBtn.textContent = ok ? 'Copied' : 'Could not copy';
+        status.textContent = ok
+          ? 'Copied emails/' + current.file + ' with its placeholders (' + Math.round(source.length / 1024) + ' KB). Paste it into your email service.'
+          : 'The browser blocked copying. Open emails/' + current.file + ' in a text editor instead.';
+        setTimeout(function () { copyBtn.textContent = label === 'Copied' || label === 'Could not copy' ? 'Copy HTML' : label; }, 1800);
+      });
+    });
+
+    /* ---- start: honour a link like index.html#order-shipped ---- */
+    var wanted = (location.hash || '').replace('#', '');
+    var first = TEMPLATES.filter(function (t) { return t.file.replace('.html', '') === wanted; })[0] || TEMPLATES[0];
+    select(first, false);
+  })();
+  </script>
+</body>
+</html>

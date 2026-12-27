@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal</title>
+  <meta name="description" content="Ideas, buying guides and care advice for your home, and stories from the people who make what we sell.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/content.css">
+  <link rel="stylesheet" href="css/pages/blog.css">
+  <script src="js/boot.js" data-page="blog"></script>
+</head>
+<!--
+  JOURNAL (the blog)
+  The articles are NOT typed here. They live in data/content.js (the "posts"
+  list): add or change them there and this page follows. The newest article is
+  shown large at the top. Here you can change the heading, the intro line and
+  the newsletter box at the bottom.
+-->
+<body data-page="blog">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+
+    <div class="container">
+      <div data-breadcrumbs></div>
+      <header class="page-head">
+        <span class="eyebrow">The journal</span>
+        <h1 class="page-head__title">Ideas for a home you love living in</h1>
+        <p class="page-head__text">Buying guides, care advice and small ways to make a room feel better, plus stories from the people who make what we sell.</p>
+      </header>
+
+      <nav aria-label="Topics">
+        <ul class="tag-filter" data-blog-tags></ul>
+      </nav>
+      <p class="blog-status u-mt-3" role="status" data-blog-status></p>
+
+      <!-- Filled in by js/pages/blog.js -->
+      <div data-blog-feature></div>
+      <div class="grid grid--3 u-mt-7" data-blog-grid></div>
+      <div data-blog-pages></div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="banner">
+          <div>
+            <h2>One short email a month</h2>
+            <p>New articles, new arrivals and the odd offer. No spam, and you can leave whenever you like.</p>
+          </div>
+          <form class="newsletter-form" data-newsletter-form novalidate>
+            <label class="u-sr-only" for="blog-newsletter-email">Email address</label>
+            <div class="input-group">
+              <input class="input" id="blog-newsletter-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" data-i18n-attr="placeholder" required>
+              <button class="btn btn--primary" type="submit" data-i18n>Sign up</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

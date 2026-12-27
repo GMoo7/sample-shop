@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout</title>
+  <meta name="description" content="Enter your details, choose delivery and payment, and place your order.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/checkout.css">
+  <!-- To take real payments, load your payment code here: data-extra="js/my-payments.js" (see js/lib/payments.js) -->
+  <script src="js/boot.js" data-page="checkout"></script>
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="site-main">
+    <div class="container co">
+      <header class="page-head co-head">
+        <nav aria-label="Checkout progress" data-i18n-attr="aria-label">
+          <ol class="steps co-head__steps">
+            <li class="steps__item is-done"><a href="cart.html" data-i18n>Cart</a></li>
+            <li class="steps__item is-active" data-progress="details" aria-current="step" data-i18n>Details</li>
+            <li class="steps__item" data-progress="payment" data-i18n>Payment</li>
+            <li class="steps__item" data-i18n>Done</li>
+          </ol>
+        </nav>
+        <h1 class="page-head__title" data-i18n>Checkout</h1>
+      </header>
+
+      <!-- Shown instead of the form when the cart is empty (filled by js/pages/checkout.js) -->
+      <div id="co-empty" hidden></div>
+
+      <div class="sidebar-layout sidebar-layout--end co-layout" id="co-layout" hidden>
+
+        <!-- ============ Order summary: beside the form on desktop, a fold-out on phones ============ -->
+        <aside class="sidebar-layout__aside co-summary is-collapsed" id="co-summary" aria-label="Order summary" data-i18n-attr="aria-label">
+          <button type="button" class="co-summary__toggle" id="co-summary-toggle" aria-expanded="false" aria-controls="co-summary-body">
+            <span class="co-summary__toggle-label">
+              <span data-toggle-icon></span>
+              <span data-toggle-text>Show order summary</span>
+            </span>
+            <strong class="co-summary__toggle-total" data-total></strong>
+          </button>
+          <div class="co-summary__body" id="co-summary-body">
+            <div data-part="items"></div>
+            <div data-part="soldout"></div>
+            <div data-part="totals" tabindex="-1"></div>
+          </div>
+        </aside>
+
+        <!-- ============ The five steps ============ -->
+        <form class="sidebar-layout__main co-form" id="checkout-form" novalidate>
+
+          <!-- 1. Contact -->
+          <section class="card co-step" data-step="contact" aria-labelledby="co-title-contact">
+            <div class="co-step__head">
+              <h2 class="co-step__title" id="co-title-contact" tabindex="-1"><span class="co-step__num" aria-hidden="true">1</span><span data-i18n>Contact</span></h2>
+              <button type="button" class="link co-step__edit" data-step-edit hidden><span data-i18n>Edit</span><span class="u-sr-only"> <span data-i18n>Contact</span></span></button>
+            </div>
+            <div class="co-step__summary" data-step-summary hidden></div>
+            <div class="co-step__body" data-step-body hidden>
+              <div class="alert alert--error" data-step-alert role="alert" tabindex="-1" hidden></div>
+              <div data-account-box></div>
+              <div class="form-field form-field--required">
+                <label for="co-email" data-i18n>Email address</label>
+                <input class="input" id="co-email" name="email" type="email" inputmode="email" autocomplete="email" data-rules="required|email">
+                <p class="form-hint" data-i18n>Your order confirmation is sent here.</p>
+              </div>
+              <div class="co-guest" data-guest-account hidden>
+                <label class="checkbox"><input type="checkbox" name="createAccount" id="co-create"> <span data-i18n>Create an account to track this order and check out faster next time</span></label>
+                <div class="form-field form-field--required" data-password-field hidden>
+                  <label for="co-password" data-i18n>Choose a password</label>
+                  <!-- no name on purpose: the password is never saved with the form -->
+                  <input class="input" id="co-password" type="password" autocomplete="new-password" data-rules="required|min:8">
+                  <p class="form-hint" data-i18n>At least 8 characters.</p>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn--primary" data-step-next data-i18n>Continue to delivery address</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Delivery address -->
+          <section class="card co-step" data-step="address" aria-labelledby="co-title-address">
+            <div class="co-step__head">
+              <h2 class="co-step__title" id="co-title-address" tabindex="-1"><span class="co-step__num" aria-hidden="true">2</span><span data-address-title data-i18n>Delivery address</span></h2>
+              <button type="button" class="link co-step__edit" data-step-edit hidden><span data-i18n>Edit</span><span class="u-sr-only"> <span data-i18n>Delivery address</span></span></button>
+            </div>
+            <div class="co-step__summary" data-step-summary hidden></div>
+            <div class="co-step__body" data-step-body hidden>
+              <div class="alert alert--error" data-step-alert role="alert" tabindex="-1" hidden></div>
+              <div class="alert alert--info" data-pickup-note hidden>
+                <p><strong data-i18n>You are collecting this order from the store.</strong> <span data-i18n>We only need a name and a phone number for the pickup.</span></p>
+              </div>
+
+              <!-- Saved addresses of a logged-in customer (filled by the script) -->
+              <fieldset class="fieldset co-addresses" data-saved-addresses hidden></fieldset>
+
+              <div class="co-fields" data-address-fields>
+                <div class="form-row">
+                  <div class="form-field form-field--required">
+                    <label for="co-name" data-i18n>Full name</label>
+                    <input class="input" id="co-name" name="name" type="text" autocomplete="shipping name" data-rules="required|min:2|max:80">
+                  </div>
+                  <div class="form-field form-field--required">
+                    <label for="co-phone" data-i18n>Phone</label>
+                    <!-- Phone optional in your shop? Change data-rules to "phone" and remove form-field--required. -->
+                    <input class="input" id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="shipping tel" data-rules="required|phone">
+                  </div>
+                </div>
+                <div class="co-fields" data-address-only>
+                  <div class="form-field form-field--required">
+                    <label for="co-line1" data-i18n>Address</label>
+                    <input class="input" id="co-line1" name="line1" type="text" autocomplete="shipping address-line1" data-rules="required|max:120" placeholder="Street and house number" data-i18n-attr="placeholder">
+                  </div>
+                  <div class="form-field">
+                    <label for="co-line2"><span data-i18n>Apartment, suite, etc.</span> <span class="co-optional" data-i18n>(optional)</span></label>
+                    <input class="input" id="co-line2" name="line2" type="text" autocomplete="shipping address-line2" data-rules="max:120">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-field form-field--required">
+                      <label for="co-city" data-i18n>City</label>
+                      <input class="input" id="co-city" name="city" type="text" autocomplete="shipping address-level2" data-rules="required|max:80">
+                    </div>
+                    <div class="form-field">
+                      <label for="co-region"><span data-i18n>State / region</span> <span class="co-optional" data-i18n>(optional)</span></label>
+                      <input class="input" id="co-region" name="region" type="text" autocomplete="shipping address-level1" data-rules="max:80">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-field form-field--required" data-postal-field>
+                      <label for="co-postal" data-i18n>Postal code</label>
+                      <input class="input" id="co-postal" name="postal" type="text" autocomplete="shipping postal-code" data-rules="required|postal">
+                    </div>
+                    <div class="form-field form-field--required">
+                      <label for="co-country" data-i18n>Country</label>
+                      <select class="select" id="co-country" name="country" autocomplete="shipping country-name" data-rules="required" data-country-select></select>
+                    </div>
+                  </div>
+                  <label class="checkbox" data-save-address hidden><input type="checkbox" name="saveAddress"> <span data-i18n>Save this address to my account</span></label>
+                </div>
+              </div>
+
+              <p class="co-pickup-link" data-pickup-link hidden>
+                <button type="button" class="link" data-choose-pickup data-i18n>Collecting it yourself? Choose store pickup instead</button>
+              </p>
+
+              <div class="co-fields" data-billing-wrap>
+                <label class="checkbox"><input type="checkbox" name="billingSame" id="co-billing-same" checked> <span data-i18n>Billing address is the same as the delivery address</span></label>
+                <fieldset class="fieldset fieldset--boxed co-billing" data-billing-fields hidden>
+                  <legend data-i18n>Billing address</legend>
+                  <div class="form-field form-field--required">
+                    <label for="co-bill-name" data-i18n>Full name</label>
+                    <input class="input" id="co-bill-name" name="bill_name" type="text" autocomplete="billing name" data-rules="required|min:2|max:80">
+                  </div>
+                  <div class="form-field form-field--required">
+                    <label for="co-bill-line1" data-i18n>Address</label>
+                    <input class="input" id="co-bill-line1" name="bill_line1" type="text" autocomplete="billing address-line1" data-rules="required|max:120">
+                  </div>
+                  <div class="form-field">
+                    <label for="co-bill-line2"><span data-i18n>Apartment, suite, etc.</span> <span class="co-optional" data-i18n>(optional)</span></label>
+                    <input class="input" id="co-bill-line2" name="bill_line2" type="text" autocomplete="billing address-line2" data-rules="max:120">
+                  </div>
+                  <div class="form-row">
+                    <div class="form-field form-field--required">
+                      <label for="co-bill-city" data-i18n>City</label>
+                      <input class="input" id="co-bill-city" name="bill_city" type="text" autocomplete="billing address-level2" data-rules="required|max:80">
+                    </div>
+                    <div class="form-field">
+                      <label for="co-bill-region"><span data-i18n>State / region</span> <span class="co-optional" data-i18n>(optional)</span></label>
+                      <input class="input" id="co-bill-region" name="bill_region" type="text" autocomplete="billing address-level1" data-rules="max:80">
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-field">
+                      <label for="co-bill-postal" data-i18n>Postal code</label>
+                      <input class="input" id="co-bill-postal" name="bill_postal" type="text" autocomplete="billing postal-code" data-rules="postal">
+                    </div>
+                    <div class="form-field form-field--required">
+                      <label for="co-bill-country" data-i18n>Country</label>
+                      <!-- A billing address can be anywhere, so this is a free text box, not the delivery country list. -->
+                      <input class="input" id="co-bill-country" name="bill_country" type="text" autocomplete="billing country-name" data-rules="required|max:80">
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn--primary" data-step-next data-i18n>Continue to delivery method</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Delivery method -->
+          <section class="card co-step" data-step="shipping" aria-labelledby="co-title-shipping">
+            <div class="co-step__head">
+              <h2 class="co-step__title" id="co-title-shipping" tabindex="-1"><span class="co-step__num" aria-hidden="true">3</span><span data-i18n>Delivery method</span></h2>
+              <button type="button" class="link co-step__edit" data-step-edit hidden><span data-i18n>Edit</span><span class="u-sr-only"> <span data-i18n>Delivery method</span></span></button>
+            </div>
+            <div class="co-step__summary" data-step-summary hidden></div>
+            <div class="co-step__body" data-step-body hidden>
+              <div class="alert alert--error" data-step-alert role="alert" tabindex="-1" hidden></div>
+              <fieldset class="fieldset co-options">
+                <legend class="u-sr-only" data-i18n>Delivery method</legend>
+                <div class="co-options__list" data-shipping-options></div>
+              </fieldset>
+              <div class="form-actions">
+                <button type="button" class="btn btn--primary" data-step-next data-i18n>Continue to payment</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Payment -->
+          <section class="card co-step" data-step="payment" aria-labelledby="co-title-payment">
+            <div class="co-step__head">
+              <h2 class="co-step__title" id="co-title-payment" tabindex="-1"><span class="co-step__num" aria-hidden="true">4</span><span data-i18n>Payment</span></h2>
+              <button type="button" class="link co-step__edit" data-step-edit hidden><span data-i18n>Edit</span><span class="u-sr-only"> <span data-i18n>Payment</span></span></button>
+            </div>
+            <div class="co-step__summary" data-step-summary hidden></div>
+            <div class="co-step__body" data-step-body hidden>
+              <div class="alert alert--error" data-step-alert role="alert" tabindex="-1" hidden></div>
+              <div class="alert alert--success" data-covered-note hidden>
+                <p><strong data-i18n>Your gift card covers the whole order.</strong> <span data-i18n>There is nothing more to pay.</span></p>
+              </div>
+              <div class="co-fields" data-pay-area>
+                <fieldset class="fieldset co-options">
+                  <legend class="u-sr-only" data-i18n>Payment method</legend>
+                  <div class="co-options__list" data-payment-options></div>
+                </fieldset>
+                <!-- The fields of the chosen payment method are drawn here by Shop.payments.mount() -->
+                <div class="co-pay-box" data-pay-box></div>
+                <div class="demo-note" data-pay-demo hidden></div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn--primary" data-step-next data-i18n>Continue to review</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Review and place order -->
+          <section class="card co-step" data-step="review" aria-labelledby="co-title-review">
+            <div class="co-step__head">
+              <h2 class="co-step__title" id="co-title-review" tabindex="-1"><span class="co-step__num" aria-hidden="true">5</span><span data-i18n>Review and place order</span></h2>
+            </div>
+            <div class="co-step__body" data-step-body hidden>
+              <p class="co-review__intro" data-i18n>Please check your details above, then place your order.</p>
+              <div class="co-review__totals" data-review-totals></div>
+              <div class="form-field">
+                <label for="co-notes"><span data-i18n>Order notes</span> <span class="co-optional" data-i18n>(optional)</span></label>
+                <textarea class="textarea co-notes" id="co-notes" name="notes" rows="3" maxlength="1000" placeholder="Anything we should know about the delivery?" data-i18n-attr="placeholder"></textarea>
+              </div>
+              <label class="checkbox"><input type="checkbox" name="newsletter"> <span data-i18n>Email me news and offers. You can unsubscribe at any time.</span></label>
+              <div class="form-field">
+                <label class="checkbox"><input type="checkbox" name="terms" id="co-terms" data-rules="required" data-msg="Please accept the terms to place your order">
+                  <span><span data-i18n>I agree to the</span> <a class="link" href="terms.html" target="_blank" rel="noopener" data-i18n>terms &amp; conditions</a> <span data-i18n>and the</span> <a class="link" href="privacy.html" target="_blank" rel="noopener" data-i18n>privacy policy</a>.</span></label>
+              </div>
+              <div class="alert alert--error" data-step-alert role="alert" tabindex="-1" hidden></div>
+              <button type="submit" class="btn btn--primary btn--lg btn--block co-place" id="co-place">
+                <span data-place-icon></span><span data-i18n>Place order</span><span class="co-place__total" data-total></span>
+              </button>
+              <p class="form-hint co-review__note" data-review-note></p>
+            </div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

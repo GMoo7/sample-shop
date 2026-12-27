@@ -1,0 +1,175 @@
+/* ==========================================================================
+   GIFT CARDS PAGE  -  layout that only gift-cards.html needs.
+   Cards, forms, alerts, chips, buttons and the accordion are shared
+   components (css/components.css, css/ui.css). Colours and sizes come from
+   css/tokens.css, so a theme change is picked up here too.
+   ========================================================================== */
+
+.gc-title {
+  margin-block-end: var(--s-4);
+  font-size: var(--fs-2xl);
+}
+
+/* ---------- How it works + balance check ---------- */
+
+.gc-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-6);
+  padding-block-end: var(--s-6);
+}
+
+.gc-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.gc-step__title {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: 1.35;
+}
+
+.gc-step__text {
+  max-inline-size: 56ch;
+  color: var(--c-ink-2);
+}
+
+.gc-balance__result {
+  margin-block-start: var(--s-4);
+}
+
+.gc-balance__result .alert:focus {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.gc-code {
+  font-weight: var(--fw-bold);
+  letter-spacing: .03em;
+}
+
+.gc-demo {
+  margin-block-start: var(--s-4);
+}
+
+.gc-demo__codes {
+  margin-block-start: var(--s-2);
+}
+
+.gc-demo__codes .chip {
+  min-block-size: 36px;
+  cursor: pointer;
+}
+
+/* ---------- Amounts ---------- */
+
+.gc-amounts {
+  border-block: var(--border);
+  background: var(--c-surface-2);
+}
+
+.gc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.gc-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The picture of the card: a tinted panel with the shop's name */
+.gc-card__face {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-block-size: 96px;
+  padding: var(--s-4);
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+}
+
+.gc-card__store {
+  overflow: hidden;
+  color: var(--c-ink-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gc-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.gc-card__amount {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+.gc-amounts__note {
+  margin-block-start: var(--s-4);
+}
+
+/* ---------- Redeem + questions ---------- */
+
+.gc-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-7);
+  padding-block-start: var(--s-7);
+}
+
+.gc-redeem__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-inline-size: 60ch;
+  margin-block-end: var(--s-5);
+  padding-inline-start: 1.25em;
+  color: var(--c-ink-2);
+}
+
+.gc-redeem__list > li::marker {
+  color: var(--c-primary);
+  font-weight: var(--fw-bold);
+}
+
+@media (min-width: 640px) {
+  .gc-card__face {
+    min-block-size: 120px;
+  }
+}
+
+@media (min-width: 900px) {
+  .gc-top {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: var(--s-8);
+  }
+
+  .gc-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+
+  .gc-bottom {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-8);
+  }
+}

@@ -1,0 +1,103 @@
+/* ==========================================================================
+   WISHLIST PAGE  -  layout that only wishlist.html uses: the bar with the
+   buttons above the products and the "Remove" button under each product.
+   Product cards, buttons and the empty state come from the shared CSS.
+   Safe to change: sizes and gaps. Colours come from css/tokens.css.
+   ========================================================================== */
+
+/* Grey block shown while the page loads */
+.wish-sk-short {
+  inline-size: 40%;
+  margin-block-start: var(--s-3);
+}
+
+/* ---------- Bar above the products ---------- */
+
+.wish-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  margin-block-end: var(--s-5);
+  padding-block-end: var(--s-4);
+  border-block-end: var(--border);
+}
+
+.wish-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.wish-bar__clear {
+  color: var(--c-ink-2);
+}
+
+.wish-bar__clear:hover {
+  color: var(--c-danger);
+}
+
+/* Note on a shared list */
+.wish-bar__note {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: flex-start;
+  gap: var(--s-2);
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+}
+
+.wish-bar__note .icon {
+  flex: none;
+  margin-block-start: .15em;
+  color: var(--c-muted);
+}
+
+/* Phones: the two main buttons share the row */
+@media (max-width: 639.98px) {
+  .wish-bar__actions {
+    flex: 1 1 100%;
+  }
+
+  .wish-bar__actions > .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---------- Products ---------- */
+
+.wish-grid {
+  padding-block-end: var(--s-7);
+}
+
+.wish-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+
+.wish-item > .product-card {
+  flex: 1 1 auto;
+}
+
+.wish-item__remove {
+  align-self: center;
+  color: var(--c-ink-2);
+}
+
+.wish-item__remove:hover {
+  color: var(--c-danger);
+}
+
+/* ---------- Notice when the wishlist is switched off ---------- */
+
+.wish-notice {
+  max-inline-size: 640px;
+}
+
+.wish-notice__cta {
+  margin-block: var(--s-5) var(--s-8);
+}

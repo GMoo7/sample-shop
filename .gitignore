@@ -1,0 +1,23 @@
+# Files that should not be saved in version control (git).
+
+# Computer clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Editors
+.vscode/
+.idea/
+
+# Things other tools may create
+node_modules/
+*.log
+.env
+.env.*
+
+# Exports you download from the admin panel (they can hold customer details)
+shop-backup-*.json
+orders-*.csv
+customers-*.csv

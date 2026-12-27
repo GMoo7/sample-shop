@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track your order</title>
+  <meta name="description" content="Enter your order number and email address to see where your order is.">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/track-order.css">
+  <script src="js/boot.js" data-page="track-order"></script>
+</head>
+<body data-page="track-order">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="site-main">
+    <div class="container">
+      <header class="page-head">
+        <h1 class="page-head__title" data-i18n>Track your order</h1>
+        <p class="page-head__text" data-i18n>Enter your order number and the email address you used at checkout to see where your order is.</p>
+      </header>
+
+      <div class="to-top">
+        <!-- The look-up form -->
+        <section class="card to-lookup" aria-labelledby="to-lookup-title">
+          <div class="card__body">
+            <h2 class="card__title" id="to-lookup-title" data-i18n>Find your order</h2>
+            <form class="form" id="track-form" novalidate>
+              <div class="form-row">
+                <div class="form-field form-field--required">
+                  <label for="to-id" data-i18n>Order number</label>
+                  <input class="input" id="to-id" name="id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-rules="required|max:40">
+                  <p class="form-hint" id="to-id-hint"></p>
+                </div>
+                <div class="form-field form-field--required">
+                  <label for="to-email" data-i18n>Email address</label>
+                  <input class="input" id="to-email" name="email" type="email" inputmode="email" autocomplete="email" data-rules="required|email">
+                  <p class="form-hint" data-i18n>The one you entered at checkout.</p>
+                </div>
+              </div>
+              <button type="submit" class="btn btn--primary" data-i18n data-loading-text="Looking...">Track order</button>
+            </form>
+            <div id="to-message" class="to-message" hidden></div>
+          </div>
+        </section>
+
+        <!-- Signed-in customers: their latest orders to pick from (filled by js/pages/track-order.js) -->
+        <section class="card to-recent" id="to-recent" aria-labelledby="to-recent-title" hidden></section>
+      </div>
+
+      <!-- The order that was found is drawn here -->
+      <div id="to-result" class="to-result" aria-live="polite" hidden></div>
+
+      <p class="to-help"><span data-i18n>Something not right with your order?</span> <a class="link" href="contact.html" data-i18n>Contact us</a></p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

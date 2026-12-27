@@ -1,0 +1,102 @@
+/* ==========================================================================
+   UTILITIES  -  tiny one-job helper classes, all starting with "u-".
+   Add them in the HTML for a quick spacing or alignment fix, e.g.
+   <div class="u-mt-5 u-text-center">. This file loads last, so a helper
+   always wins over a component style. Safe to add more in the same pattern.
+   ========================================================================== */
+
+/* Space above (0 = none ... 7 = large; uses the --s-1 ... --s-7 scale) */
+.u-mt-0 { margin-block-start: 0 !important; }
+.u-mt-1 { margin-block-start: var(--s-1) !important; }
+.u-mt-2 { margin-block-start: var(--s-2) !important; }
+.u-mt-3 { margin-block-start: var(--s-3) !important; }
+.u-mt-4 { margin-block-start: var(--s-4) !important; }
+.u-mt-5 { margin-block-start: var(--s-5) !important; }
+.u-mt-6 { margin-block-start: var(--s-6) !important; }
+.u-mt-7 { margin-block-start: var(--s-7) !important; }
+
+/* Space below */
+.u-mb-0 { margin-block-end: 0 !important; }
+.u-mb-1 { margin-block-end: var(--s-1) !important; }
+.u-mb-2 { margin-block-end: var(--s-2) !important; }
+.u-mb-3 { margin-block-end: var(--s-3) !important; }
+.u-mb-4 { margin-block-end: var(--s-4) !important; }
+.u-mb-5 { margin-block-end: var(--s-5) !important; }
+.u-mb-6 { margin-block-end: var(--s-6) !important; }
+.u-mb-7 { margin-block-end: var(--s-7) !important; }
+
+/* Gap between the children of a flex or grid box (.grid, .stack, .cluster, .u-flex) */
+.u-gap-1 { gap: var(--s-1) !important; }
+.u-gap-2 { gap: var(--s-2) !important; }
+.u-gap-3 { gap: var(--s-3) !important; }
+.u-gap-4 { gap: var(--s-4) !important; }
+.u-gap-5 { gap: var(--s-5) !important; }
+.u-gap-6 { gap: var(--s-6) !important; }
+
+/* Row of items, centred on the line */
+.u-flex {
+  display: flex !important;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* Push the first and last item to opposite ends (use with u-flex) */
+.u-between { justify-content: space-between !important; }
+
+/* Centre the children both ways (use with u-flex) */
+.u-center {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Let a row wrap onto more lines */
+.u-wrap { flex-wrap: wrap !important; }
+
+/* Take up the space that is left in a row */
+.u-grow {
+  flex: 1 1 0% !important;
+  min-inline-size: 0;
+}
+
+/* Text alignment (start/end follow the reading direction) */
+.u-text-center { text-align: center !important; }
+.u-text-end { text-align: end !important; }
+
+/* Grey, quieter text */
+.u-muted { color: var(--c-muted) !important; }
+
+/* Bold text */
+.u-bold { font-weight: var(--fw-bold) !important; }
+
+/* Keep text on one line */
+.u-nowrap { white-space: nowrap !important; }
+
+/* Full width */
+.u-full { inline-size: 100% !important; }
+
+/* Hide completely (also from screen readers) */
+.u-hidden { display: none !important; }
+
+/* Hide on screen but keep for screen readers (labels for icon buttons) */
+.u-sr-only {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+/* Hide on phones and small tablets (below 900px) */
+@media (max-width: 899.98px) {
+  .u-hide-mobile { display: none !important; }
+}
+
+/* Hide on laptops and desktops (900px and up) */
+@media (min-width: 900px) {
+  .u-hide-desktop { display: none !important; }
+}

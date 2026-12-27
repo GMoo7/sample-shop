@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account</title>
+  <meta name="description" content="Your orders, saved addresses, details and preferences.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/account.css">
+  <script src="js/boot.js" data-page="account"></script>
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+  <main id="main" class="site-main">
+    <div class="container">
+      <div data-account-crumbs></div>
+
+      <!-- Hidden until js/pages/account.js has checked that the visitor is signed in -->
+      <div class="account" data-account hidden>
+
+        <header class="account-head">
+          <span class="avatar avatar--lg"><img data-account-avatar alt="" width="64" height="64"></span>
+          <div class="account-head__text">
+            <h1 class="account-head__title" data-account-hello>Your account</h1>
+            <p class="account-head__meta" data-account-meta></p>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm u-hide-desktop" data-account-logout>
+            <span data-icon="logout" data-icon-size="18"></span><span data-i18n>Sign out</span>
+          </button>
+        </header>
+
+        <!-- The four sections are tabs: account.html#overview, #orders, #addresses, #profile -->
+        <div class="sidebar-layout account__layout" data-tabs data-tabs-hash data-account-tabs>
+
+          <aside class="sidebar-layout__aside sidebar-layout__aside--sticky account__aside">
+            <nav class="account-nav" aria-label="Your account" data-i18n-attr="aria-label">
+              <div class="account-nav__tabs" role="tablist" aria-label="Account sections" data-i18n-attr="aria-label">
+                <button type="button" class="account-nav__item" role="tab" data-tab="overview">
+                  <span data-icon="home"></span><span class="account-nav__text" data-i18n>Overview</span>
+                </button>
+                <button type="button" class="account-nav__item" role="tab" data-tab="orders">
+                  <span data-icon="package"></span><span class="account-nav__text" data-i18n>Orders</span>
+                  <span class="badge account-nav__count" data-orders-count hidden></span>
+                </button>
+                <button type="button" class="account-nav__item" role="tab" data-tab="addresses">
+                  <span data-icon="map-pin"></span><span class="account-nav__text" data-i18n>Addresses</span>
+                </button>
+                <button type="button" class="account-nav__item" role="tab" data-tab="profile">
+                  <span data-icon="settings"></span><span class="account-nav__text" data-i18n>Profile</span>
+                </button>
+              </div>
+              <ul class="list-plain account-nav__links u-hide-mobile">
+                <li data-wishlist-link>
+                  <a class="account-nav__item" href="wishlist.html">
+                    <span data-icon="heart"></span><span class="account-nav__text" data-i18n>Wishlist</span>
+                    <span class="badge account-nav__count" data-wish-count hidden></span>
+                  </a>
+                </li>
+                <li data-admin-link hidden>
+                  <a class="account-nav__item" href="admin/index.html">
+                    <span data-icon="chart"></span><span class="account-nav__text" data-i18n>Admin panel</span>
+                  </a>
+                </li>
+                <li>
+                  <button type="button" class="account-nav__item" data-account-logout>
+                    <span data-icon="logout"></span><span class="account-nav__text" data-i18n>Sign out</span>
+                  </button>
+                </li>
+              </ul>
+            </nav>
+          </aside>
+
+          <div class="sidebar-layout__main account__main">
+            <section class="account-panel" role="tabpanel" id="account-overview">
+              <h2 class="account-panel__title" tabindex="-1" data-i18n>Overview</h2>
+              <div class="account-panel__body" data-panel="overview"></div>
+            </section>
+
+            <section class="account-panel" role="tabpanel" id="account-orders">
+              <div class="account-panel__head">
+                <h2 class="account-panel__title" tabindex="-1" data-i18n>Orders</h2>
+              </div>
+              <div class="account-panel__body" data-panel="orders"></div>
+            </section>
+
+            <section class="account-panel" role="tabpanel" id="account-addresses">
+              <div class="account-panel__head">
+                <h2 class="account-panel__title" tabindex="-1" data-i18n>Addresses</h2>
+                <button type="button" class="btn btn--primary btn--sm" data-address-add>
+                  <span data-icon="plus" data-icon-size="18"></span><span data-i18n>Add address</span>
+                </button>
+              </div>
+              <div class="account-panel__body" data-panel="addresses"></div>
+            </section>
+
+            <section class="account-panel" role="tabpanel" id="account-profile">
+              <h2 class="account-panel__title" tabindex="-1" data-i18n>Profile</h2>
+              <div class="account-panel__body" data-panel="profile"></div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>

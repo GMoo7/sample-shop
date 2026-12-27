@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order confirmed</title>
+  <meta name="description" content="Thank you for your order. Here are your order number and what happens next.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/pages/order-confirmation.css">
+  <script src="js/boot.js" data-page="order-confirmation"></script>
+</head>
+<body data-page="order-confirmation">
+  <a class="skip-link" href="#main" data-i18n>Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="site-main">
+    <div class="container oc">
+      <nav class="oc-progress" aria-label="Checkout progress" data-i18n-attr="aria-label" id="oc-progress" hidden>
+        <ol class="steps oc-progress__steps">
+          <li class="steps__item is-done" data-i18n>Cart</li>
+          <li class="steps__item is-done" data-i18n>Details</li>
+          <li class="steps__item is-done" data-i18n>Payment</li>
+          <li class="steps__item is-active" aria-current="step" data-i18n>Done</li>
+        </ol>
+      </nav>
+
+      <!-- The thank-you page is drawn here by js/pages/order-confirmation.js from the saved order (?id=...) -->
+      <div id="oc-root" class="oc-root" aria-busy="true"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <noscript><p class="noscript">This shop needs JavaScript to show products and the cart.</p></noscript>
+</body>
+</html>
